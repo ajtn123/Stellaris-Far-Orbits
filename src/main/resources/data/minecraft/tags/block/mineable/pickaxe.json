@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "far_orbits:ceres_stone",
-    "far_orbits:ganymede_stone",
-    "far_orbits:io_stone",
-    "far_orbits:enceladus_stone",
-    "far_orbits:titan_stone",
-    "far_orbits:pluto_stone",
-    "far_orbits:saturn_ring_stone",
-    "far_orbits:sky_stone"
+    "stellaris_far_orbits:ceres_stone",
+    "stellaris_far_orbits:ganymede_stone",
+    "stellaris_far_orbits:io_stone",
+    "stellaris_far_orbits:enceladus_stone",
+    "stellaris_far_orbits:titan_stone",
+    "stellaris_far_orbits:pluto_stone",
+    "stellaris_far_orbits:saturn_ring_stone",
+    "stellaris_far_orbits:sky_stone"
   ]
 }

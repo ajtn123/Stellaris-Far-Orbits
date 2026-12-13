@@ -5,7 +5,7 @@ plugins {
 
 group = 'io.github.ajtn123'
 version = mod_version
-base.archivesName = 'far-orbits'
+base.archivesName = 'stellaris-far-orbits'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 repositories {
@@ -56,22 +56,22 @@ neoForge {
             programArgument '--nogui'
             // -Pverify generates every destination, logs the result and stops the server.
             if (providers.gradleProperty('verify').isPresent()) {
-                systemProperty 'far_orbits.verify', 'true'
+                systemProperty 'stellaris_far_orbits.verify', 'true'
             }
         }
         gameTestServer {
             type = 'gameTestServer'
-            programArguments.addAll '--tests', 'far_orbits:*', '--report', 'gametest-report.xml'
+            programArguments.addAll '--tests', 'stellaris_far_orbits:*', '--report', 'gametest-report.xml'
         }
         configureEach {
             gameDirectory = project.file("run/${name}")
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'far_orbits'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'stellaris_far_orbits'
             logLevel = org.slf4j.event.Level.INFO
         }
     }
 
     mods {
-        far_orbits {
+        stellaris_far_orbits {
             sourceSet(sourceSets.main)
             sourceSet(sourceSets.gameTest)
         }

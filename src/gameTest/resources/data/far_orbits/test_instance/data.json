@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:function",
-  "environment": "minecraft:default",
-  "structure": "far_orbits:empty",
-  "max_ticks": 400,
-  "function": "far_orbits:data"
-}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "structure": "stellaris_far_orbits:empty",
+  "max_ticks": 400,
+  "function": "stellaris_far_orbits:data"
+}

@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "far_orbits:barnarda_c_log",
-    "far_orbits:barnarda_c_leaves"
+    "stellaris_far_orbits:barnarda_c_log",
+    "stellaris_far_orbits:barnarda_c_leaves"
   ]
 }

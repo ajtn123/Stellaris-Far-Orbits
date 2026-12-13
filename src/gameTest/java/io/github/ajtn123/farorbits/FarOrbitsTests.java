@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * The GameTest server only creates its preset's dimensions, so the GameTest checks the data and samples each surface's
- * terrain noise. Running the dev server with -Dfar_orbits.verify=true generates every destination for real, logs the
+ * terrain noise. Running the dev server with -Dstellaris_far_orbits.verify=true generates every destination for real, logs the
  * result and stops the server.
  */
 @EventBusSubscriber(modid = FarOrbits.MOD_ID)
@@ -39,7 +39,7 @@ public final class FarOrbitsTests {
 
     @SubscribeEvent
     public static void verify(ServerStartedEvent event) {
-        if (!Boolean.getBoolean("far_orbits.verify")) {
+        if (!Boolean.getBoolean("stellaris_far_orbits.verify")) {
             return;
         }
         MinecraftServer server = event.getServer();

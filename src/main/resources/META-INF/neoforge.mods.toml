@@ -4,7 +4,7 @@ license = "LGPL-3.0-only AND MIT AND PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-S
 issueTrackerURL = "https://github.com/ajtn123/Stellaris-Far-Orbits/issues"
 
 [[mods]]
-modId = "far_orbits"
+modId = "stellaris_far_orbits"
 version = "${mod_version}"
 displayName = "Stellaris: Far Orbits"
 displayURL = "https://github.com/ajtn123/Stellaris-Far-Orbits"
@@ -14,21 +14,21 @@ description = '''
 An unofficial add-on that adds more destinations to Stellaris: Ceres, Ganymede, Io, Enceladus, Titan, Pluto and Barnarda C, each with an orbit.
 '''
 
-[[dependencies.far_orbits]]
+[[dependencies.stellaris_far_orbits]]
 modId = "minecraft"
 type = "required"
 versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.far_orbits]]
+[[dependencies.stellaris_far_orbits]]
 modId = "neoforge"
 type = "required"
 versionRange = "[${neo_version},26.2)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.far_orbits]]
+[[dependencies.stellaris_far_orbits]]
 modId = "stellaris"
 type = "required"
 versionRange = "${stellaris_version_range}"

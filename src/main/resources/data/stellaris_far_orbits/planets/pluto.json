@@ -1,0 +1,11 @@
+{
+  "translation_key": "planet.stellaris_far_orbits.pluto",
+  "dimension": "stellaris_far_orbits:pluto",
+  "gravity": 0.62,
+  "has_oxygen": false,
+  "temperature": {
+    "dayTimeTemperature": -223,
+    "nightTimeTemperature": -240
+  },
+  "screen_order": 20.0
+}

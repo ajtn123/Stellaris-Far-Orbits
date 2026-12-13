@@ -1,0 +1,11 @@
+{
+  "translation_key": "planet.stellaris_far_orbits.ceres",
+  "dimension": "stellaris_far_orbits:ceres",
+  "gravity": 0.28,
+  "has_oxygen": false,
+  "temperature": {
+    "dayTimeTemperature": -38,
+    "nightTimeTemperature": -143
+  },
+  "screen_order": 10.0
+}

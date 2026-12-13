@@ -10,7 +10,7 @@ Licensed under the GNU Lesser General Public License 3.0. Source: <https://githu
 
 Adapted from it, with the changes listed in `scripts/port_gto_worlds.py` and in each Java file:
 
-- the dimensions, dimension types, biomes, noise settings and Barnarda C's tree feature under `data/far_orbits/`, converted by `scripts/port_gto_worlds.py`;
+- the dimensions, dimension types, biomes, noise settings and Barnarda C's tree feature under `data/stellaris_far_orbits/`, converted by `scripts/port_gto_worlds.py`;
 - the set of planet blocks, their Chinese names and the properties of Barnarda C's log and leaves (`FarOrbitsBlocks`).
 
 ## GregTech Odyssey's GTOCore-Main
@@ -21,12 +21,12 @@ Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, revision `c63ceb70`.
 
 Adapted from it, with the changes listed in `scripts/port_gto_worlds.py`:
 
-- the Saturn Ring, Solar Surface and Solar Surface orbit dimensions and dimension types, the `saturn_ring_biome`, `solar_surface_biome` and `solar_surface_tartarite_biome` biomes, the `saturn_ring` and `solar_surface` noise settings, and the `asteroids` and `solar_surface_biomes` noises, under `data/far_orbits/`;
+- the Saturn Ring, Solar Surface and Solar Surface orbit dimensions and dimension types, the `saturn_ring_biome`, `solar_surface_biome` and `solar_surface_tartarite_biome` biomes, the `saturn_ring` and `solar_surface` noise settings, and the `asteroids` and `solar_surface_biomes` noises, under `data/stellaris_far_orbits/`;
 - the Saturn Ring's blocks and their Chinese names (`FarOrbitsBlocks`, `scripts/generate_resources.py`).
 
 ## Stellaris
 
 Copyright (c) 2026 st0x0ef. Licensed under the MIT License (`LICENSES/MIT-Stellaris.txt`). Source: <https://github.com/st0x0ef/stellaris-2.0>.
 
-- The block textures under `assets/far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`. They remain under the MIT License.
-- The Sky Aesthetics configs under `assets/far_orbits/sky_aesthetics/` follow the layout of Stellaris's own configs.
+- The block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`. They remain under the MIT License.
+- The Sky Aesthetics configs under `assets/stellaris_far_orbits/sky_aesthetics/` follow the layout of Stellaris's own configs.

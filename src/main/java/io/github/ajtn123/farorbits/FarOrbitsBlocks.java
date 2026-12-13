@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 // Block set and properties follow GregTech Odyssey's GTOCore (LGPL-3.0) at 3121e23:
-// src/main/java/com/gtocore/common/data/GTOBlocks.java. Changes: registered under far_orbits with NeoForge's
+// src/main/java/com/gtocore/common/data/GTOBlocks.java. Changes: registered under stellaris_far_orbits with NeoForge's
 // DeferredRegister; stones copy vanilla stone and surface blocks copy vanilla sand without falling. The Saturn Ring's
 // blocks follow GTOCore-Main's GTOBlocks in the same way. Sky Stone stands in for Ad Astra's block of that name (MIT
 // code), which the Saturn Ring's terrain uses; like Ad Astra's, it copies vanilla stone.
@@ -57,8 +57,8 @@ public final class FarOrbitsBlocks {
     public static final DeferredBlock<Block> BARNARDA_C_LEAVES = block("barnarda_c_leaves", Block::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(50).sound(SoundType.GRASS).noOcclusion());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("far_orbits", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.far_orbits"))
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("stellaris_far_orbits", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.stellaris_far_orbits"))
             .icon(() -> new ItemStack(IO_STONE.get()))
             .displayItems((parameters, output) -> TAB_ITEMS.forEach(item -> output.accept(item.get())))
             .build());

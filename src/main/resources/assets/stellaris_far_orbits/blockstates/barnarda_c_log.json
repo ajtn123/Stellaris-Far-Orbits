@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "stellaris_far_orbits:block/barnarda_c_log"
+    },
+    "axis=z": {
+      "model": "stellaris_far_orbits:block/barnarda_c_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "stellaris_far_orbits:block/barnarda_c_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

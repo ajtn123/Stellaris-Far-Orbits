@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "stellaris_far_orbits:block/barnarda_c_log",
+    "end": "stellaris_far_orbits:block/barnarda_c_log_top"
+  }
+}

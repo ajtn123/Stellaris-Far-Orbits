@@ -3,14 +3,14 @@
 
 Usage: python scripts/port_gto_worlds.py <GTOCore checkout> <GTOCore-Main checkout>
 
-Reads data/gtocore and writes data/far_orbits under src/main/resources:
+Reads data/gtocore and writes data/stellaris_far_orbits under src/main/resources:
 - from the LGPL GTOCore repository (https://github.com/GregTech-Odyssey/GTOCore, revision 3121e23): the destinations
   in LGPL_SURFACES with their orbits, and Barnarda C's tree;
 - from GTOCore-Main (https://github.com/GregTech-Odyssey/GTOCore-Main, revision c63ceb70, PolyForm Noncommercial
   1.0.0): the destinations in MAIN_DIMENSIONS and the noises they use. Only these files carry that license.
 
 Conversions from Minecraft 1.20.1:
-- Namespaces: gtocore becomes far_orbits. Orbits use Stellaris's space noise settings and biome in place of
+- Namespaces: gtocore becomes stellaris_far_orbits. Orbits use Stellaris's space noise settings and biome in place of
   Ad Astra's orbit.
 - Noise settings move to their own files. The router's initial_density_without_jaggedness is replaced by
   preliminary_surface_level, built the way vanilla 26.1.2 builds it for the overworld (NoiseRouterData).
@@ -31,7 +31,7 @@ import json
 import sys
 from pathlib import Path
 
-NS = "far_orbits"
+NS = "stellaris_far_orbits"
 LGPL_SURFACES = ["ceres", "enceladus", "ganymede", "io", "pluto", "titan", "barnarda_c"]
 LGPL_DIMENSIONS = LGPL_SURFACES + [p + "_orbit" for p in LGPL_SURFACES]
 MAIN_DIMENSIONS = ["saturn_ring", "solar_surface", "solar_surface_orbit"]
@@ -50,7 +50,7 @@ OUT = Path(__file__).resolve().parent.parent / "src" / "main" / "resources" / "d
 
 
 def rename(value):
-    """Point gtocore references at far_orbits, recursively."""
+    """Point gtocore references at stellaris_far_orbits, recursively."""
     if isinstance(value, dict):
         return {k: rename(v) for k, v in value.items()}
     if isinstance(value, list):

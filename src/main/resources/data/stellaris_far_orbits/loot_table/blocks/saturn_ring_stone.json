@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "stellaris_far_orbits:blocks/saturn_ring_stone",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stellaris_far_orbits:saturn_ring_stone"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

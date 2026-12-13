@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image
 
-NS = "far_orbits"
+NS = "stellaris_far_orbits"
 OUT = Path(__file__).resolve().parent.parent / "src" / "main" / "resources" / "assets" / NS / "textures" / "block"
 BASE = "assets/stellaris/textures/block/"
 

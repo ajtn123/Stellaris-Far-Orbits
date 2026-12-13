@@ -9,7 +9,7 @@ import net.neoforged.fml.common.Mod;
 @Mod(FarOrbits.MOD_ID)
 public final class FarOrbits {
 
-    public static final String MOD_ID = "far_orbits";
+    public static final String MOD_ID = "stellaris_far_orbits";
 
     public FarOrbits(IEventBus modBus) {
         FarOrbitsBlocks.BLOCKS.register(modBus);

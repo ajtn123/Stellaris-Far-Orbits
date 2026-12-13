@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "far_orbits:block/barnarda_c_log",
-    "end": "far_orbits:block/barnarda_c_log_top"
-  }
-}

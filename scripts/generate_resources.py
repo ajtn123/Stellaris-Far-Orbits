@@ -14,7 +14,7 @@ The sky configs follow the layout of Stellaris's own Sky Aesthetics configs (MIT
 import json
 from pathlib import Path
 
-NS = "far_orbits"
+NS = "stellaris_far_orbits"
 ROOT = Path(__file__).resolve().parent.parent / "src" / "main" / "resources"
 
 # id: (English name, Chinese name, gravity, day temperature, night temperature, has oxygen, distance from its star in AU,
@@ -162,8 +162,8 @@ def block_assets():
 
 
 def languages():
-    en = {"itemGroup.far_orbits": "Far Orbits"}
-    zh = {"itemGroup.far_orbits": "远轨"}
+    en = {"itemGroup.stellaris_far_orbits": "Far Orbits"}
+    zh = {"itemGroup.stellaris_far_orbits": "远轨"}
     for bid, (en_name, zh_name, _) in BLOCKS.items():
         en[f"block.{NS}.{bid}"] = en_name
         zh[f"block.{NS}.{bid}"] = zh_name
