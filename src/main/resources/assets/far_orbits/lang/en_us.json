@@ -13,6 +13,9 @@
   "block.far_orbits.pluto_grunt": "Pluto Regolith",
   "block.far_orbits.barnarda_c_log": "Barnarda C Log",
   "block.far_orbits.barnarda_c_leaves": "Barnarda C Leaves",
+  "block.far_orbits.saturn_ring_stone": "Saturn Ring Stone",
+  "block.far_orbits.saturn_ring_grunt": "Saturn Ring Regolith",
+  "block.far_orbits.sky_stone": "Sky Stone",
   "planet.far_orbits.ceres": "Ceres",
   "planet.far_orbits.ceres_orbit": "Ceres Orbit",
   "planet.far_orbits.ganymede": "Ganymede",
@@ -26,5 +29,8 @@
   "planet.far_orbits.pluto": "Pluto",
   "planet.far_orbits.pluto_orbit": "Pluto Orbit",
   "planet.far_orbits.barnarda_c": "Barnarda C",
-  "planet.far_orbits.barnarda_c_orbit": "Barnarda C Orbit"
+  "planet.far_orbits.barnarda_c_orbit": "Barnarda C Orbit",
+  "planet.far_orbits.saturn_ring": "Saturn Ring",
+  "planet.far_orbits.solar_surface": "Solar Surface",
+  "planet.far_orbits.solar_surface_orbit": "Solar Surface Orbit"
 }

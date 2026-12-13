@@ -1,0 +1,11 @@
+{
+  "translation_key": "planet.far_orbits.solar_surface",
+  "dimension": "far_orbits:solar_surface",
+  "gravity": 29.4,
+  "has_oxygen": false,
+  "temperature": {
+    "dayTimeTemperature": 5500,
+    "nightTimeTemperature": 5500
+  },
+  "screen_order": 26.0
+}

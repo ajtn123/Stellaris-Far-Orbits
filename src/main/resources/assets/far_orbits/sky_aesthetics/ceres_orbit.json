@@ -23,6 +23,7 @@
     "sunset_alpha_modifier": 0
   },
   "sun": {
+    "show": true,
     "size": 9.7,
     "intensity": 1.0
   },

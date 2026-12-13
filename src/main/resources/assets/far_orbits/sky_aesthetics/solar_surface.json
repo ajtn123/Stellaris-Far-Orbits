@@ -1,0 +1,46 @@
+{
+  "world": "far_orbits:solar_surface",
+  "id": "far_orbits:solar_surface",
+  "weather": true,
+  "cloud_settings": {
+    "cloud": false
+  },
+  "fog_settings": {
+    "fog": true
+  },
+  "sky_color": {
+    "sky_color": [
+      0.35,
+      0.12,
+      0.02,
+      1.0
+    ],
+    "sunset_color": [
+      0,
+      0,
+      0
+    ],
+    "sunset_alpha_modifier": 0
+  },
+  "sun": {
+    "show": false,
+    "size": 0,
+    "intensity": 1.0
+  },
+  "moon": {
+    "show": false
+  },
+  "stars": {
+    "vanilla": false,
+    "moving_stars": true,
+    "count": 2000,
+    "all_days_visible": false,
+    "scale": 0.12,
+    "color": [
+      220,
+      235,
+      255
+    ]
+  },
+  "sky_objects": []
+}

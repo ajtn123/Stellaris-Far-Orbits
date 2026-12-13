@@ -6,6 +6,8 @@
     "far_orbits:io_stone",
     "far_orbits:enceladus_stone",
     "far_orbits:titan_stone",
-    "far_orbits:pluto_stone"
+    "far_orbits:pluto_stone",
+    "far_orbits:saturn_ring_stone",
+    "far_orbits:sky_stone"
   ]
 }

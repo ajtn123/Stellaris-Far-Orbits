@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 // Block set and properties follow GregTech Odyssey's GTOCore (LGPL-3.0) at 3121e23:
 // src/main/java/com/gtocore/common/data/GTOBlocks.java. Changes: registered under far_orbits with NeoForge's
-// DeferredRegister; stones copy vanilla stone and surface blocks copy vanilla sand without falling.
+// DeferredRegister; stones copy vanilla stone and surface blocks copy vanilla sand without falling. The Saturn Ring's
+// blocks follow GTOCore-Main's GTOBlocks in the same way. Sky Stone stands in for Ad Astra's block of that name (MIT
+// code), which the Saturn Ring's terrain uses; like Ad Astra's, it copies vanilla stone.
 package io.github.ajtn123.farorbits;
 
 import net.minecraft.core.registries.Registries;
@@ -44,6 +46,9 @@ public final class FarOrbitsBlocks {
     public static final DeferredBlock<Block> TITAN_GRUNT = surface("titan_grunt");
     public static final DeferredBlock<Block> PLUTO_STONE = stone("pluto_stone");
     public static final DeferredBlock<Block> PLUTO_GRUNT = surface("pluto_grunt");
+    public static final DeferredBlock<Block> SATURN_RING_STONE = stone("saturn_ring_stone");
+    public static final DeferredBlock<Block> SATURN_RING_GRUNT = surface("saturn_ring_grunt");
+    public static final DeferredBlock<Block> SKY_STONE = stone("sky_stone");
 
     public static final DeferredBlock<RotatedPillarBlock> BARNARDA_C_LOG = block("barnarda_c_log", RotatedPillarBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS)

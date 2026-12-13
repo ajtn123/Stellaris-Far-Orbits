@@ -4,8 +4,11 @@
 Usage: python scripts/generate_resources.py
 
 Planet records use Stellaris 2.0.11's format. Gravity is in m/s^2 and temperatures in degrees Celsius, from published
-values for each body; Barnarda C is fictional and its values are chosen for gameplay. Orbits follow Stellaris's Earth
-orbit: 0.5 gravity, no oxygen, -270 degrees, space stations allowed, and the surface as the parent planet.
+values for each body. Values chosen for gameplay: Barnarda C, which is fictional; the Saturn Ring, which takes an orbit's
+gravity and the ring particles' temperatures; and the Solar Surface, whose real gravity (274 m/s^2) would be
+unplayable and which gets three times Earth's. Orbits follow Stellaris's Earth orbit: 0.5 gravity, no oxygen,
+-270 degrees (400 near the Sun), space stations allowed, and the surface as the parent planet. The Saturn Ring has no
+orbit of its own, as in GTO.
 The sky configs follow the layout of Stellaris's own Sky Aesthetics configs (MIT).
 """
 import json
@@ -24,7 +27,12 @@ PLANETS = {
     "titan": ("Titan", "土卫六", 1.35, -179, -179, False, 9.54, (1.0, 0.60, 0.20), True),
     "pluto": ("Pluto", "冥王星", 0.62, -223, -240, False, 39.5, (0.20, 0.20, 0.20), False),
     "barnarda_c": ("Barnarda C", "巴纳德C", 8.20, 12, -25, False, 0.3, (0.60, 0.40, 0.0), True),
+    "saturn_ring": ("Saturn Ring", "土星环", 0.5, -180, -200, False, 9.54, (0.0, 0.0, 0.0), False),
+    # Distance 0: the Sun is underfoot, so no sun is drawn.
+    "solar_surface": ("Solar Surface", "太阳表面", 29.4, 5500, 5500, False, 0.0, (0.35, 0.12, 0.02), True),
 }
+NO_ORBIT = {"saturn_ring"}
+ORBIT_TEMPERATURE = {"solar_surface": 400}
 
 # id: (English name, Chinese name from GTOCore's GTOBlocks, kind)
 BLOCKS = {
@@ -41,6 +49,9 @@ BLOCKS = {
     "pluto_grunt": ("Pluto Regolith", "冥王星表皮", "surface"),
     "barnarda_c_log": ("Barnarda C Log", "巴纳德C原木", "log"),
     "barnarda_c_leaves": ("Barnarda C Leaves", "巴纳德C树叶", "leaves"),
+    "saturn_ring_stone": ("Saturn Ring Stone", "土星环岩石", "stone"),
+    "saturn_ring_grunt": ("Saturn Ring Regolith", "土星环碎岩", "surface"),
+    "sky_stone": ("Sky Stone", "天穹石", "stone"),
 }
 
 MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe"}
@@ -62,6 +73,9 @@ def planet_records():
             "temperature": {"dayTimeTemperature": day, "nightTimeTemperature": night},
             "screen_order": 10.0 + order * 2,
         })
+        if pid in NO_ORBIT:
+            continue
+        temperature = ORBIT_TEMPERATURE.get(pid, -270)
         write(f"data/{NS}/planets/{pid}_orbit.json", {
             "translation_key": f"planet.{NS}.{pid}_orbit",
             "dimension": f"{NS}:{pid}_orbit",
@@ -69,7 +83,7 @@ def planet_records():
             "has_oxygen": False,
             "parent_planet": f"{NS}:{pid}",
             "allow_space_stations": True,
-            "temperature": {"dayTimeTemperature": -270, "nightTimeTemperature": -270},
+            "temperature": {"dayTimeTemperature": temperature, "nightTimeTemperature": temperature},
             "screen_order": 11.0 + order * 2,
         })
 
@@ -86,7 +100,7 @@ def sky(world, sky_rgb, sun_size, atmosphere):
             "sunset_color": [0, 0, 0],
             "sunset_alpha_modifier": 0,
         },
-        "sun": {"size": sun_size, "intensity": 1.0},
+        "sun": {"show": sun_size > 0, "size": sun_size, "intensity": 1.0},
         "moon": {"show": False},
         "stars": {
             "vanilla": False,
@@ -103,8 +117,11 @@ def sky(world, sky_rgb, sun_size, atmosphere):
 def skies():
     for pid, (*_, distance, sky_rgb, atmosphere) in PLANETS.items():
         # Stellaris draws the Sun at 27 from Earth orbit; scale it with distance from the star.
-        sun = round(max(1.0, min(30.0, 27.0 / distance)), 1)
+        sun = round(max(1.0, min(30.0, 27.0 / distance)), 1) if distance else 0
         write(f"assets/{NS}/sky_aesthetics/{pid}.json", sky(f"{NS}:{pid}", sky_rgb, sun, atmosphere))
+        if pid in NO_ORBIT:
+            continue
+        sun = sun or 30.0
         write(f"assets/{NS}/sky_aesthetics/{pid}_orbit.json", sky(f"{NS}:{pid}_orbit", (0.0, 0.0, 0.0), sun, False))
 
 
@@ -152,9 +169,10 @@ def languages():
         zh[f"block.{NS}.{bid}"] = zh_name
     for pid, (en_name, zh_name, *_) in PLANETS.items():
         en[f"planet.{NS}.{pid}"] = en_name
-        en[f"planet.{NS}.{pid}_orbit"] = f"{en_name} Orbit"
         zh[f"planet.{NS}.{pid}"] = zh_name
-        zh[f"planet.{NS}.{pid}_orbit"] = f"{zh_name}轨道"
+        if pid not in NO_ORBIT:
+            en[f"planet.{NS}.{pid}_orbit"] = f"{en_name} Orbit"
+            zh[f"planet.{NS}.{pid}_orbit"] = f"{zh_name}轨道"
     write(f"assets/{NS}/lang/en_us.json", en)
     write(f"assets/{NS}/lang/zh_cn.json", zh)
 

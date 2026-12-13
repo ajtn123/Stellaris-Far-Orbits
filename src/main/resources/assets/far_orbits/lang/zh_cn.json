@@ -13,6 +13,9 @@
   "block.far_orbits.pluto_grunt": "冥王星表皮",
   "block.far_orbits.barnarda_c_log": "巴纳德C原木",
   "block.far_orbits.barnarda_c_leaves": "巴纳德C树叶",
+  "block.far_orbits.saturn_ring_stone": "土星环岩石",
+  "block.far_orbits.saturn_ring_grunt": "土星环碎岩",
+  "block.far_orbits.sky_stone": "天穹石",
   "planet.far_orbits.ceres": "谷神星",
   "planet.far_orbits.ceres_orbit": "谷神星轨道",
   "planet.far_orbits.ganymede": "木卫三",
@@ -26,5 +29,8 @@
   "planet.far_orbits.pluto": "冥王星",
   "planet.far_orbits.pluto_orbit": "冥王星轨道",
   "planet.far_orbits.barnarda_c": "巴纳德C",
-  "planet.far_orbits.barnarda_c_orbit": "巴纳德C轨道"
+  "planet.far_orbits.barnarda_c_orbit": "巴纳德C轨道",
+  "planet.far_orbits.saturn_ring": "土星环",
+  "planet.far_orbits.solar_surface": "太阳表面",
+  "planet.far_orbits.solar_surface_orbit": "太阳表面轨道"
 }

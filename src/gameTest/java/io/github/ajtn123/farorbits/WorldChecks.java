@@ -28,37 +28,60 @@ import org.exodusstudio.stellaris.common.data.Planet;
 import org.exodusstudio.stellaris.common.data.PlanetsData;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+import java.util.TreeMap;
+import java.util.function.Supplier;
 
 /** Checks shared by the GameTests and the dedicated-server verification. Each returns its failures. */
 final class WorldChecks {
 
-    static final List<String> SURFACES = List.of("ceres", "ganymede", "io", "enceladus", "titan", "pluto", "barnarda_c");
+    /** How a destination's terrain is laid out. */
+    enum Shape {
+        /** Land and sea on a bedrock floor, like the overworld. */
+        PLANET,
+        /** Floating rock between y 96 and the top, with empty space between. */
+        ASTEROIDS,
+        /** A sea of the default fluid up to sea level, with nothing solid. */
+        FLUID_SEA
+    }
+
+    /**
+     * @param name       the dimension, noise settings and planet record's path
+     * @param stone      the block the terrain is made of: the noise settings' default block
+     * @param biome      a biome the destination uses, for sampling its noise
+     * @param evaporates whether water evaporates there
+     * @param orbit      whether it has an orbit dimension
+     */
+    record Destination(String name, Supplier<Block> stone, String biome, Shape shape, boolean evaporates, boolean orbit) {}
+
+    /** Looked up late: blocks register after the test classes load. */
+    static final List<Destination> DESTINATIONS = List.of(
+            planet("ceres", FarOrbitsBlocks.CERES_STONE::get),
+            planet("ganymede", FarOrbitsBlocks.GANYMEDE_STONE::get),
+            planet("io", FarOrbitsBlocks.IO_STONE::get),
+            planet("enceladus", FarOrbitsBlocks.ENCELADUS_STONE::get),
+            planet("titan", FarOrbitsBlocks.TITAN_STONE::get),
+            planet("pluto", FarOrbitsBlocks.PLUTO_STONE::get),
+            new Destination("barnarda_c", () -> Blocks.STONE, "barnarda_c_biome", Shape.PLANET, false, true),
+            new Destination("saturn_ring", FarOrbitsBlocks.SATURN_RING_STONE::get, "saturn_ring_biome", Shape.ASTEROIDS, false, false),
+            new Destination("solar_surface", () -> Blocks.LAVA, "solar_surface_biome", Shape.FLUID_SEA, true, true));
 
     private WorldChecks() {}
 
-    /** The block each surface's terrain is made of. Looked up late: blocks register after the test classes load. */
-    static Map<String, Block> stones() {
-        Map<String, Block> stones = new LinkedHashMap<>();
-        stones.put("ceres", FarOrbitsBlocks.CERES_STONE.get());
-        stones.put("ganymede", FarOrbitsBlocks.GANYMEDE_STONE.get());
-        stones.put("io", FarOrbitsBlocks.IO_STONE.get());
-        stones.put("enceladus", FarOrbitsBlocks.ENCELADUS_STONE.get());
-        stones.put("titan", FarOrbitsBlocks.TITAN_STONE.get());
-        stones.put("pluto", FarOrbitsBlocks.PLUTO_STONE.get());
-        stones.put("barnarda_c", Blocks.STONE);
-        return stones;
+    private static Destination planet(String name, Supplier<Block> stone) {
+        return new Destination(name, stone, name + "_biome", Shape.PLANET, true, true);
     }
 
     private static <T> ResourceKey<T> key(ResourceKey<? extends net.minecraft.core.Registry<T>> registry, String name) {
         return ResourceKey.create(registry, FarOrbits.id(name));
     }
 
-    /** The data loaded, the planet records exist, and each surface's noise makes terrain from its stone. */
+    private static String id(Block block) {
+        return BuiltInRegistries.BLOCK.getKey(block).toString();
+    }
+
+    /** The data loaded, the planet records exist, and each destination's noise makes terrain from its stone. */
     static List<String> checkData(MinecraftServer server) {
         List<String> failures = new ArrayList<>();
         var access = server.registryAccess();
@@ -66,19 +89,23 @@ final class WorldChecks {
         HolderLookup.RegistryLookup<NoiseGeneratorSettings> settings = access.lookupOrThrow(Registries.NOISE_SETTINGS);
         HolderLookup.RegistryLookup<Biome> biomes = access.lookupOrThrow(Registries.BIOME);
 
-        for (String surface : SURFACES) {
-            for (String name : List.of(surface, surface + "_orbit")) {
+        for (Destination destination : DESTINATIONS) {
+            String surface = destination.name();
+            List<String> names = destination.orbit() ? List.of(surface, surface + "_orbit") : List.of(surface);
+            for (String name : names) {
                 if (types.get(key(Registries.DIMENSION_TYPE, name)).isEmpty()) {
                     failures.add("No dimension type " + name);
                 }
-                ResourceKey<Level> dimension = key(Registries.DIMENSION, name);
-                if (PlanetsData.getPlanet(dimension) == null) {
+                if (PlanetsData.getPlanet(key(Registries.DIMENSION, name)) == null) {
                     failures.add("Stellaris has no planet record for " + name);
                 }
             }
+            if (!destination.orbit() && PlanetsData.getPlanet(key(Registries.DIMENSION, surface + "_orbit")) != null) {
+                failures.add(surface + " should have no orbit");
+            }
 
             var settingsHolder = settings.get(key(Registries.NOISE_SETTINGS, surface));
-            var biome = biomes.get(key(Registries.BIOME, surface + "_biome"));
+            var biome = biomes.get(key(Registries.BIOME, destination.biome()));
             if (settingsHolder.isEmpty() || biome.isEmpty()) {
                 failures.add("No noise settings or biome for " + surface);
                 continue;
@@ -89,20 +116,24 @@ final class WorldChecks {
             var shape = noise.value().noiseSettings();
             LevelHeightAccessor height = LevelHeightAccessor.create(shape.minY(), shape.height());
             Block stone = noise.value().defaultBlock().getBlock();
-            if (stone != stones().get(surface)) {
-                failures.add(surface + " is made of " + BuiltInRegistries.BLOCK.getKey(stone));
+            if (stone != destination.stone().get()) {
+                failures.add(surface + " is made of " + id(stone));
             }
+            // Asteroids are sparse, so sample more columns there.
+            int step = destination.shape() == Shape.ASTEROIDS ? 16 : 64;
             int solid = 0;
-            for (int x = 0; x < 256; x += 64) {
-                NoiseColumn column = generator.getBaseColumn(x, x, height, random);
-                for (int y = shape.minY(); y < shape.minY() + shape.height(); y++) {
-                    if (column.getBlock(y).is(stone)) {
-                        solid++;
+            for (int x = 0; x < 256; x += step) {
+                for (int z = 0; z < 256; z += step) {
+                    NoiseColumn column = generator.getBaseColumn(x, z, height, random);
+                    for (int y = shape.minY(); y < shape.minY() + shape.height(); y++) {
+                        if (column.getBlock(y).is(stone)) {
+                            solid++;
+                        }
                     }
                 }
             }
             if (solid < 64) {
-                failures.add(surface + "'s noise made only " + solid + " blocks of stone");
+                failures.add(surface + "'s noise made only " + solid + " blocks of " + id(stone));
             }
         }
         return failures;
@@ -111,16 +142,19 @@ final class WorldChecks {
     /** Generates each destination in a running server and checks its terrain, rules and planet record. */
     static List<String> checkWorlds(MinecraftServer server, List<String> report) {
         List<String> failures = new ArrayList<>();
-        for (Map.Entry<String, Block> entry : stones().entrySet()) {
-            String name = entry.getKey();
+        for (Destination destination : DESTINATIONS) {
+            String name = destination.name();
+            Block stoneBlock = destination.stone().get();
             ServerLevel level = server.getLevel(key(Registries.DIMENSION, name));
             if (level == null) {
                 failures.add("Dimension " + name + " did not load");
                 continue;
             }
             // Sample chunks across a few hundred blocks, so the check sees both sea and land.
-            Map<String, Integer> surfaceBlocks = new java.util.TreeMap<>();
+            Map<String, Integer> surfaceBlocks = new TreeMap<>();
+            int columns = 0;
             int land = 0;
+            int empty = 0;
             int highest = level.getMinY();
             boolean stone = false;
             boolean bedrock = false;
@@ -129,38 +163,61 @@ final class WorldChecks {
                     ChunkAccess chunk = level.getChunk(cx, cz, ChunkStatus.FULL, true);
                     for (int x = 0; x < 16; x += 5) {
                         for (int z = 0; z < 16; z += 5) {
+                            columns++;
                             int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-                            if (top <= level.getMinY() + 5) {
-                                failures.add(name + " has no terrain in chunk " + cx + ", " + cz);
+                            if (top <= level.getMinY()) {
+                                empty++;
                                 continue;
                             }
                             highest = Math.max(highest, top);
-                            if (top > level.getSeaLevel()) {
+                            if (top >= level.getSeaLevel()) {
                                 land++;
                             }
                             BlockPos surface = new BlockPos(chunk.getPos().getMinBlockX() + x, top, chunk.getPos().getMinBlockZ() + z);
                             surfaceBlocks.merge(BuiltInRegistries.BLOCK.getKey(chunk.getBlockState(surface).getBlock()).getPath(), 1, Integer::sum);
                             for (int y = level.getMinY(); y <= top; y++) {
                                 Block block = chunk.getBlockState(new BlockPos(surface.getX(), y, surface.getZ())).getBlock();
-                                stone |= block == entry.getValue();
+                                stone |= block == stoneBlock;
                                 bedrock |= block == Blocks.BEDROCK;
                             }
                         }
                     }
                 }
             }
-            report.add(name + ": " + land + " of 400 columns above sea level, highest " + highest + ", tops " + surfaceBlocks);
-            if (land == 0) {
-                failures.add(name + " has no land in the sampled area");
-            }
+            report.add(name + ": " + land + " of " + columns + " columns at or above sea level, " + empty + " empty, highest "
+                    + highest + ", tops " + surfaceBlocks);
             if (!stone) {
-                failures.add(name + " has no " + BuiltInRegistries.BLOCK.getKey(entry.getValue()));
+                failures.add(name + " has no " + id(stoneBlock));
             }
-            if (!bedrock) {
-                failures.add(name + " has no bedrock floor");
+            switch (destination.shape()) {
+                case PLANET -> {
+                    if (empty > 0) {
+                        failures.add(name + " has " + empty + " columns without terrain");
+                    }
+                    if (land == 0) {
+                        failures.add(name + " has no land in the sampled area");
+                    }
+                    if (!bedrock) {
+                        failures.add(name + " has no bedrock floor");
+                    }
+                }
+                case ASTEROIDS -> {
+                    if (empty == 0 || empty == columns) {
+                        failures.add(name + " should have rock with space between, but " + empty + " of " + columns + " columns are empty");
+                    }
+                    if (bedrock) {
+                        failures.add(name + " has bedrock");
+                    }
+                }
+                case FLUID_SEA -> {
+                    if (empty > 0 || highest != level.getSeaLevel() - 1 || surfaceBlocks.size() != 1
+                            || !surfaceBlocks.containsKey(BuiltInRegistries.BLOCK.getKey(stoneBlock).getPath())) {
+                        failures.add(name + " should be a sea of " + id(stoneBlock) + " up to y " + (level.getSeaLevel() - 1));
+                    }
+                }
             }
             boolean evaporates = level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, new BlockPos(8, 64, 8));
-            if (evaporates == name.equals("barnarda_c")) {
+            if (evaporates != destination.evaporates()) {
                 failures.add(name + " water evaporation is " + evaporates);
             }
             Planet planet = PlanetsData.getPlanet(level.dimension());
@@ -168,6 +225,9 @@ final class WorldChecks {
                 failures.add(name + " needs a planet record without oxygen");
             }
 
+            if (!destination.orbit()) {
+                continue;
+            }
             ServerLevel orbit = server.getLevel(key(Registries.DIMENSION, name + "_orbit"));
             if (orbit == null) {
                 failures.add("Dimension " + name + "_orbit did not load");

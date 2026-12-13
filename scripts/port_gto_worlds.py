@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: LGPL-3.0-only
-"""Convert GregTech Odyssey's destination worldgen (GTOCore, LGPL-3.0) to Minecraft 26.1.2 data for Far Orbits.
+"""Convert GregTech Odyssey's destination worldgen to Minecraft 26.1.2 data for Far Orbits.
 
-Usage: python scripts/port_gto_worlds.py <GTOCore checkout>
+Usage: python scripts/port_gto_worlds.py <GTOCore checkout> <GTOCore-Main checkout>
 
-Reads data/gtocore from the LGPL GTOCore repository (https://github.com/GregTech-Odyssey/GTOCore, revision 3121e23)
-and writes data/far_orbits under src/main/resources. Only the destinations listed in PLANETS are converted.
+Reads data/gtocore and writes data/far_orbits under src/main/resources:
+- from the LGPL GTOCore repository (https://github.com/GregTech-Odyssey/GTOCore, revision 3121e23): the destinations
+  in LGPL_SURFACES with their orbits, and Barnarda C's tree;
+- from GTOCore-Main (https://github.com/GregTech-Odyssey/GTOCore-Main, revision c63ceb70, PolyForm Noncommercial
+  1.0.0): the destinations in MAIN_DIMENSIONS and the noises they use. Only these files carry that license.
 
 Conversions from Minecraft 1.20.1:
 - Namespaces: gtocore becomes far_orbits. Orbits use Stellaris's space noise settings and biome in place of
@@ -15,6 +18,12 @@ Conversions from Minecraft 1.20.1:
   environment attributes. Custom dimension effects are dropped: Sky Aesthetics configs draw the skies.
   Surfaces and orbits run on the overworld clock and its timelines.
 - Biomes: sky, fog and water fog colours and ambient particles become environment attributes. Carvers become a list.
+- Blocks and features that need other mods: Ad Astra's sky stone becomes Far Orbits' sky stone, and the Solar
+  Surface's Blazing Pyrotheum (a GTOCEuM Core fluid) becomes lava. The Saturn Ring's meteorites (Ars Meteorites
+  types) and the Solar Surface's tartarite blobs (a GregTech ore) are left out; GTOCEuM Core adds them.
+- Routers whose initial_density_without_jaggedness is a constant get a zero preliminary_surface_level, as vanilla's
+  nether and end routers have.
+- Biome music and mood sounds become audio environment attributes.
 - Trees: dirt_provider and force_dirt give way to below_trunk_provider's default, which places dirt the same way.
   Leaves lose their leaf properties: Barnarda C's leaves are a plain block, as in GTOCore.
 """
@@ -23,9 +32,19 @@ import sys
 from pathlib import Path
 
 NS = "far_orbits"
-SURFACES = ["ceres", "enceladus", "ganymede", "io", "pluto", "titan", "barnarda_c"]
-PLANETS = SURFACES + [p + "_orbit" for p in SURFACES]
+LGPL_SURFACES = ["ceres", "enceladus", "ganymede", "io", "pluto", "titan", "barnarda_c"]
+LGPL_DIMENSIONS = LGPL_SURFACES + [p + "_orbit" for p in LGPL_SURFACES]
+MAIN_DIMENSIONS = ["saturn_ring", "solar_surface", "solar_surface_orbit"]
+MAIN_NOISES = ["asteroids", "solar_surface_biomes"]
 TREES = ["barnarda_c_biome_tree"]
+
+# Blocks from other mods, and what Far Orbits uses instead.
+BLOCKS = {
+    "ad_astra:sky_stone": NS + ":sky_stone",
+    "gtocore:blazing_pyrotheum": "minecraft:lava",
+}
+# Placed features that need other mods. GTOCEuM Core adds them back.
+DROPPED_FEATURES = {"gtocore:meteorite", "gtocore:solar_surface_tartarite_blob"}
 
 OUT = Path(__file__).resolve().parent.parent / "src" / "main" / "resources" / "data" / NS
 
@@ -36,6 +55,8 @@ def rename(value):
         return {k: rename(v) for k, v in value.items()}
     if isinstance(value, list):
         return [rename(v) for v in value]
+    if isinstance(value, str) and value in BLOCKS:
+        return BLOCKS[value]
     if isinstance(value, str) and value.startswith("gtocore:"):
         return NS + ":" + value[len("gtocore:"):]
     return value
@@ -88,11 +109,12 @@ def convert_noise_settings(settings):
     settings.pop("name", None)
     router = dict(settings["noise_router"])
     initial = router.pop("initial_density_without_jaggedness")
+    level = 0 if isinstance(initial, (int, float)) else preliminary_surface_level(initial, settings["noise"])
     converted = {}
     for key, value in router.items():
         converted[key] = value
         if key == "ridges":
-            converted["preliminary_surface_level"] = preliminary_surface_level(initial, settings["noise"])
+            converted["preliminary_surface_level"] = level
     settings["noise_router"] = converted
     return settings
 
@@ -153,6 +175,8 @@ def convert_dimension_type(source):
 
 
 def convert_biome(source):
+    source = dict(source)
+    source["features"] = [[f for f in step if f not in DROPPED_FEATURES] for step in source["features"]]
     source = rename(source)
     effects = source["effects"]
     attributes = {}
@@ -165,6 +189,10 @@ def convert_biome(source):
         kind = options["type"]
         options["type"] = kind if ":" in kind else "minecraft:" + kind
         attributes["minecraft:visual/ambient_particles"] = [{"particle": options, "probability": particle["probability"]}]
+    if "music" in effects:
+        attributes["minecraft:audio/background_music"] = {"default": effects["music"]}
+    if "mood_sound" in effects:
+        attributes["minecraft:audio/ambient_sounds"] = {"mood": effects["mood_sound"]}
 
     new_effects = {"water_color": rgb(effects["water_color"])}
     for key in ("foliage_color", "grass_color"):
@@ -202,26 +230,46 @@ def convert_tree(source):
     return source
 
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    data = Path(sys.argv[1]) / "src" / "main" / "resources" / "data" / "gtocore"
+def biomes_of(dimension):
+    source = dimension["generator"].get("biome_source", {})
+    if source.get("type") == "minecraft:fixed":
+        return [source["biome"]]
+    return [entry["biome"] for entry in source.get("biomes", [])]
+
+
+def data_dir(checkout):
+    data = Path(checkout) / "src" / "main" / "resources" / "data" / "gtocore"
     if not data.is_dir():
         sys.exit(f"Not a GTOCore checkout: {data} does not exist")
+    return data
 
+
+def port(data, dimensions):
     def read(path):
         return json.loads((data / path).read_text(encoding="utf-8"))
 
-    for name in PLANETS:
-        write(f"dimension/{name}.json", convert_dimension(name, read(f"dimension/{name}.json")))
+    for name in dimensions:
+        source = read(f"dimension/{name}.json")
+        write(f"dimension/{name}.json", convert_dimension(name, source))
         write(f"dimension_type/{name}.json", convert_dimension_type(read(f"dimension_type/{name}.json")))
-        if name in SURFACES:
-            biome = f"{name}_biome"
-            write(f"worldgen/biome/{biome}.json", convert_biome(read(f"worldgen/biome/{biome}.json")))
+        if not name.endswith("_orbit"):
+            for biome in biomes_of(source):
+                path = biome.split(":", 1)[1]
+                write(f"worldgen/biome/{path}.json", convert_biome(read(f"worldgen/biome/{path}.json")))
+    return read
+
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    read = port(data_dir(sys.argv[1]), LGPL_DIMENSIONS)
     for tree in TREES:
         write(f"worldgen/configured_feature/{tree}.json", convert_tree(read(f"worldgen/configured_feature/{tree}.json")))
         write(f"worldgen/placed_feature/{tree}.json", rename(read(f"worldgen/placed_feature/{tree}.json")))
-    print(f"Wrote {len(PLANETS)} dimensions to {OUT}")
+    read = port(data_dir(sys.argv[2]), MAIN_DIMENSIONS)
+    for noise in MAIN_NOISES:
+        write(f"worldgen/noise/{noise}.json", read(f"worldgen/noise/{noise}.json"))
+    print(f"Wrote {len(LGPL_DIMENSIONS) + len(MAIN_DIMENSIONS)} dimensions to {OUT}")
 
 
 if __name__ == "__main__":

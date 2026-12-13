@@ -1,0 +1,11 @@
+{
+  "translation_key": "planet.far_orbits.saturn_ring",
+  "dimension": "far_orbits:saturn_ring",
+  "gravity": 0.5,
+  "has_oxygen": false,
+  "temperature": {
+    "dayTimeTemperature": -180,
+    "nightTimeTemperature": -200
+  },
+  "screen_order": 24.0
+}

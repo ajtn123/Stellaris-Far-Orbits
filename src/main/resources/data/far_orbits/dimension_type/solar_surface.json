@@ -1,0 +1,30 @@
+{
+  "has_skylight": false,
+  "has_ceiling": false,
+  "has_ender_dragon_fight": false,
+  "coordinate_scale": 1,
+  "min_y": 0,
+  "height": 320,
+  "logical_height": 320,
+  "infiniburn": "#minecraft:infiniburn_nether",
+  "ambient_light": 0.5,
+  "monster_spawn_light_level": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 0,
+    "max_inclusive": 7
+  },
+  "monster_spawn_block_light_limit": 0,
+  "attributes": {
+    "minecraft:gameplay/water_evaporates": true,
+    "minecraft:gameplay/fast_lava": true,
+    "minecraft:gameplay/piglins_zombify": false,
+    "minecraft:gameplay/bed_rule": {
+      "can_sleep": "never",
+      "can_set_spawn": "never",
+      "explodes": true
+    },
+    "minecraft:gameplay/can_start_raid": false
+  },
+  "timelines": "#minecraft:in_overworld",
+  "default_clock": "minecraft:overworld"
+}

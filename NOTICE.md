@@ -13,7 +13,16 @@ Adapted from it, with the changes listed in `scripts/port_gto_worlds.py` and in 
 - the dimensions, dimension types, biomes, noise settings and Barnarda C's tree feature under `data/far_orbits/`, converted by `scripts/port_gto_worlds.py`;
 - the set of planet blocks, their Chinese names and the properties of Barnarda C's log and leaves (`FarOrbitsBlocks`).
 
-None of GTOCore's later, noncommercially licensed work (GTOCore-Main) is included.
+## GregTech Odyssey's GTOCore-Main
+
+Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+
+Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, revision `c63ceb70`. GTOCore-Main licenses its code under the PolyForm Noncommercial License 1.0.0 (`LICENSES/PolyForm-Noncommercial-1.0.0.txt`) and its non-code assets under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`LICENSES/CC-BY-NC-SA-4.0.txt`). It does not say which of the two covers data files, so the files below, including Far Orbits' changes to them, are used and offered under both. They may be used for noncommercial purposes only, so Far Orbits as a whole may only be distributed noncommercially.
+
+Adapted from it, with the changes listed in `scripts/port_gto_worlds.py`:
+
+- the Saturn Ring, Solar Surface and Solar Surface orbit dimensions and dimension types, the `saturn_ring_biome`, `solar_surface_biome` and `solar_surface_tartarite_biome` biomes, the `saturn_ring` and `solar_surface` noise settings, and the `asteroids` and `solar_surface_biomes` noises, under `data/far_orbits/`;
+- the Saturn Ring's blocks and their Chinese names (`FarOrbitsBlocks`, `scripts/generate_resources.py`).
 
 ## Stellaris
 
