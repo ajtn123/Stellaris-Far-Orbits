@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "far_orbits:ceres_stone",
+    "far_orbits:ganymede_stone",
+    "far_orbits:io_stone",
+    "far_orbits:enceladus_stone",
+    "far_orbits:titan_stone",
+    "far_orbits:pluto_stone"
+  ]
+}

@@ -1,0 +1,102 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+group = 'io.github.ajtn123'
+version = mod_version
+base.archivesName = 'far-orbits'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        name = 'Architectury'
+        url = 'https://maven.architectury.dev/'
+        content { includeGroup 'dev.architectury' }
+    }
+}
+
+sourceSets {
+    gameTest {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+}
+
+configurations {
+    // Mods that only development runs load.
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    gameTestCompileOnly "maven.modrinth:stellaris:${stellaris_version}"
+    localRuntime "maven.modrinth:stellaris:${stellaris_version}"
+    localRuntime "dev.architectury:architectury-neoforge:${architectury_version}"
+    localRuntime "maven.modrinth:exoconfig:${exoconfig_version}"
+    localRuntime "maven.modrinth:potentials:${potentials_version}"
+    localRuntime "maven.modrinth:sky-aesthetics:${sky_aesthetics_version}"
+}
+
+neoForge {
+    version = neo_version
+    addModdingDependenciesTo(sourceSets.gameTest)
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            // -Pverify generates every destination, logs the result and stops the server.
+            if (providers.gradleProperty('verify').isPresent()) {
+                systemProperty 'far_orbits.verify', 'true'
+            }
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            programArguments.addAll '--tests', 'far_orbits:*', '--report', 'gametest-report.xml'
+        }
+        configureEach {
+            gameDirectory = project.file("run/${name}")
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'far_orbits'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        far_orbits {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gameTest)
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = [
+        minecraft_version: minecraft_version,
+        neo_version: neo_version,
+        mod_version: mod_version,
+        stellaris_version_range: stellaris_version_range,
+    ]
+    inputs.properties(metadata)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadata)
+    }
+}
+
+tasks.named('jar', Jar) {
+    from('LICENSE')
+    from('LICENSES') {
+        into 'META-INF/LICENSES'
+    }
+    from('NOTICE.md') {
+        into 'META-INF'
+    }
+}

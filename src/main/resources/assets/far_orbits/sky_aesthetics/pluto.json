@@ -1,0 +1,45 @@
+{
+  "world": "far_orbits:pluto",
+  "id": "far_orbits:pluto",
+  "weather": false,
+  "cloud_settings": {
+    "cloud": false
+  },
+  "fog_settings": {
+    "fog": false
+  },
+  "sky_color": {
+    "sky_color": [
+      0.2,
+      0.2,
+      0.2,
+      1.0
+    ],
+    "sunset_color": [
+      0,
+      0,
+      0
+    ],
+    "sunset_alpha_modifier": 0
+  },
+  "sun": {
+    "size": 1.0,
+    "intensity": 1.0
+  },
+  "moon": {
+    "show": false
+  },
+  "stars": {
+    "vanilla": false,
+    "moving_stars": true,
+    "count": 10000,
+    "all_days_visible": true,
+    "scale": 0.12,
+    "color": [
+      220,
+      235,
+      255
+    ]
+  },
+  "sky_objects": []
+}

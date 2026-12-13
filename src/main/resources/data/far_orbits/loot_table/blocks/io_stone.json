@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "far_orbits:blocks/io_stone",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "far_orbits:io_stone"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

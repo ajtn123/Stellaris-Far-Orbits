@@ -1,0 +1,11 @@
+{
+  "translation_key": "planet.far_orbits.io",
+  "dimension": "far_orbits:io",
+  "gravity": 1.8,
+  "has_oxygen": false,
+  "temperature": {
+    "dayTimeTemperature": -143,
+    "nightTimeTemperature": -183
+  },
+  "screen_order": 14.0
+}

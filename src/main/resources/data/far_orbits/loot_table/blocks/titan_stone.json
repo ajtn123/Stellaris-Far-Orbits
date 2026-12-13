@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "far_orbits:blocks/titan_stone",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "far_orbits:titan_stone"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

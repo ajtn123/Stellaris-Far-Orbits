@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "far_orbits:ceres_grunt",
+    "far_orbits:ganymede_grunt",
+    "far_orbits:io_ash",
+    "far_orbits:titan_grunt",
+    "far_orbits:pluto_grunt"
+  ]
+}
