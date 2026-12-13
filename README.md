@@ -28,4 +28,4 @@ The data is generated. Edit the scripts and run them again rather than editing t
 
 ## License
 
-LGPL-3.0, with the textures under Stellaris's MIT License. See [NOTICE.md](NOTICE.md).
+Far Orbits' own work is LGPL-3.0. It may contain files from other projects under other licenses that allow redistribution, and these keep their licenses; at present, the textures are under Stellaris's MIT License. [NOTICE.md](NOTICE.md) lists every such file. If a noncommercial license ever applies to a file, Far Orbits may only be distributed noncommercially.
