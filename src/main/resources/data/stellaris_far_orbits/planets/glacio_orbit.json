@@ -1,7 +1,7 @@
 {
   "translation_key": "planet.stellaris_far_orbits.glacio_orbit",
   "dimension": "stellaris_far_orbits:glacio_orbit",
-  "gravity": 0.5,
+  "gravity": 0.0,
   "has_oxygen": false,
   "parent_planet": "stellaris_far_orbits:glacio",
   "allow_space_stations": true,

@@ -67,7 +67,7 @@ final class WorldChecks {
             planet("enceladus", FarOrbitsBlocks.ENCELADUS_STONE::get),
             planet("titan", FarOrbitsBlocks.TITAN_STONE::get),
             planet("pluto", FarOrbitsBlocks.PLUTO_STONE::get),
-            new Destination("barnarda_c", () -> Blocks.STONE, "barnarda_c_biome", Shape.PLANET, false, true, false),
+            new Destination("barnarda_c", () -> Blocks.STONE, "barnarda_c_biome", Shape.PLANET, false, true, true),
             new Destination("saturn_ring", FarOrbitsBlocks.SATURN_RING_STONE::get, "saturn_ring_biome", Shape.ASTEROIDS, false, false, false),
             new Destination("solar_surface", () -> Blocks.LAVA, "solar_surface_biome", Shape.FLUID_SEA, true, true, false),
             new Destination("glacio", FarOrbitsBlocks.GLACIO_STONE::get, "glacio_snowy_barrens", Shape.PLANET, false, true, true),

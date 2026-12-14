@@ -3,13 +3,17 @@
 
 Usage: python scripts/generate_resources.py
 
-Planet records use Stellaris 2.0.11's format. Gravity is in m/s^2 and temperatures in degrees Celsius, from published
-values for each body. Values chosen for gameplay: Barnarda C, which is fictional; the Saturn Ring, which takes an orbit's
-gravity and the ring particles' temperatures; and the Solar Surface, whose real gravity (274 m/s^2) would be
-unplayable and which gets three times Earth's. Orbits follow Stellaris's Earth orbit: 0.5 gravity, no oxygen,
--270 degrees (400 near the Sun), space stations allowed, and the surface as the parent planet. The Saturn Ring has no
-orbit of its own, as in GTO. Glacio is fictional and keeps Ad Astra's values (MIT data); Venus and Mercury use
-published values.
+Planet records use Stellaris 2.0.11's format. Gravity is in m/s^2 and temperatures in degrees Celsius.
+
+Real bodies use published surface gravity and day and night temperatures. The fictional Barnarda C and Glacio keep
+GTO's and Ad Astra's values: GTO's planet records in GTOCore 3121e23 (LGPL-3.0, data/ad_astra/planets) and Ad Astra
+1.15.21's (MIT data). Those give one temperature per planet, and Stellaris moves linearly between night and day, so
+that value is the midpoint, the average over a day, spread like an Earth-like world with an atmosphere. Oxygen
+follows GTO: only Barnarda C and Glacio have breathable air. GTO has no record for the Saturn Ring and the Solar Surface in a license Far
+Orbits can use, so their values are chosen for gameplay: the Saturn Ring takes Stellaris's orbit gravity and the ring
+particles' temperatures, and the Solar Surface, whose real gravity (274 m/s^2) would be unplayable, gets three times
+Earth's. Orbits have no gravity, as in GTO, no oxygen, -270 degrees (400 near the Sun), space stations allowed, and the
+surface as the parent planet. The Saturn Ring has no orbit of its own, as in GTO.
 The sky configs follow the layout of Stellaris's own Sky Aesthetics configs (MIT).
 """
 import json
@@ -27,12 +31,12 @@ PLANETS = {
     "enceladus": ("Enceladus", "土卫二", 0.11, -198, -240, False, 9.54, (0.0, 0.0, 0.0), False),
     "titan": ("Titan", "土卫六", 1.35, -179, -179, False, 9.54, (1.0, 0.60, 0.20), True),
     "pluto": ("Pluto", "冥王星", 0.62, -223, -240, False, 39.5, (0.20, 0.20, 0.20), False),
-    "barnarda_c": ("Barnarda C", "巴纳德C", 8.20, 12, -25, False, 0.3, (0.60, 0.40, 0.0), True),
+    "barnarda_c": ("Barnarda C", "巴纳德C", 8.722, 18, 2, True, 0.3, (0.60, 0.40, 0.0), True),
     "saturn_ring": ("Saturn Ring", "土星环", 0.5, -180, -200, False, 9.54, (0.0, 0.0, 0.0), False),
     # Distance 0: the Sun is underfoot, so no sun is drawn.
     "solar_surface": ("Solar Surface", "太阳表面", 29.4, 5500, 5500, False, 0.0, (0.35, 0.12, 0.02), True),
     # Glacio circles Proxima Centauri, a dim red dwarf: its sun is drawn as large as the Sun from Earth.
-    "glacio": ("Glacio", "霜原星", 3.721, -20, -20, True, 1.0, (0.75, 0.85, 1.0), True),
+    "glacio": ("Glacio", "霜原星", 3.721, -12, -28, True, 1.0, (0.75, 0.85, 1.0), True),
     "venus": ("Venus", "金星", 8.87, 464, 464, False, 0.72, (0.85, 0.62, 0.32), True),
     "mercury": ("Mercury", "水星", 3.7, 430, -180, False, 0.39, (0.0, 0.0, 0.0), False),
 }
@@ -170,7 +174,7 @@ def planet_records():
         write(f"data/{NS}/planets/{pid}_orbit.json", {
             "translation_key": f"planet.{NS}.{pid}_orbit",
             "dimension": f"{NS}:{pid}_orbit",
-            "gravity": 0.5,
+            "gravity": 0.0,
             "has_oxygen": False,
             "parent_planet": f"{NS}:{pid}",
             "allow_space_stations": True,

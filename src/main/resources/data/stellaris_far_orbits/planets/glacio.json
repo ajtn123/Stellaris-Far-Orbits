@@ -4,8 +4,8 @@
   "gravity": 3.721,
   "has_oxygen": true,
   "temperature": {
-    "dayTimeTemperature": -20,
-    "nightTimeTemperature": -20
+    "dayTimeTemperature": -12,
+    "nightTimeTemperature": -28
   },
   "planet_bar": "stellaris_far_orbits:textures/planet_bar/glacio_planet_bar.png",
   "screen_order": 28.0

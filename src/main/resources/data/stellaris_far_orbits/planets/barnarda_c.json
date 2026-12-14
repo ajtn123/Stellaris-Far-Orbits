@@ -1,11 +1,11 @@
 {
   "translation_key": "planet.stellaris_far_orbits.barnarda_c",
   "dimension": "stellaris_far_orbits:barnarda_c",
-  "gravity": 8.2,
-  "has_oxygen": false,
+  "gravity": 8.722,
+  "has_oxygen": true,
   "temperature": {
-    "dayTimeTemperature": 12,
-    "nightTimeTemperature": -25
+    "dayTimeTemperature": 18,
+    "nightTimeTemperature": 2
   },
   "planet_bar": "stellaris_far_orbits:textures/planet_bar/barnarda_c_planet_bar.png",
   "screen_order": 22.0

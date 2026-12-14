@@ -1,7 +1,7 @@
 {
   "translation_key": "planet.stellaris_far_orbits.io_orbit",
   "dimension": "stellaris_far_orbits:io_orbit",
-  "gravity": 0.5,
+  "gravity": 0.0,
   "has_oxygen": false,
   "parent_planet": "stellaris_far_orbits:io",
   "allow_space_stations": true,

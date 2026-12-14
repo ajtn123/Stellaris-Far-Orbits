@@ -12,6 +12,7 @@ Adapted from it, with the changes listed in `scripts/port_gto_worlds.py` and in 
 
 - the dimensions, dimension types, biomes, noise settings and Barnarda C's tree feature under `data/stellaris_far_orbits/`, converted by `scripts/port_gto_worlds.py`;
 - the set of planet blocks, their Chinese names and the properties of Barnarda C's log and leaves (`FarOrbitsBlocks`).
+- Barnarda C's gravity, temperature and oxygen, the other destinations' oxygen, and the orbits' gravity in the planet records, from GTOCore's `data/ad_astra/planets` (`scripts/generate_resources.py`).
 
 ## GregTech Odyssey's GTOCore-Main
 

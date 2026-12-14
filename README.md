@@ -10,14 +10,16 @@ An unofficial add-on for [Stellaris](https://github.com/st0x0ef/stellaris-2.0) t
 | Enceladus | 0.11 | -198 / -240 |
 | Titan | 1.35 | -179 / -179 |
 | Pluto | 0.62 | -223 / -240 |
-| Barnarda C | 8.20 | 12 / -25 |
+| Barnarda C | 8.72 | 18 / 2 |
 | Saturn Ring | 0.5 | -180 / -200 |
 | Solar Surface | 29.4 | 5500 / 5500 |
-| Glacio | 3.72 | -20 / -20 |
+| Glacio | 3.72 | -12 / -28 |
 | Venus | 8.87 | 464 / 464 |
 | Mercury | 3.70 | 430 / -180 |
 
-Only Glacio has breathable air. Each destination except the Saturn Ring has an orbit like Stellaris's Earth orbit, where space stations are allowed.
+Real bodies have their real gravity and temperatures. Barnarda C and Glacio are fictional and keep GregTech Odyssey's and Ad Astra's values; each has one temperature there, which here is the average over a day. The Saturn Ring's and the Solar Surface's are chosen for gameplay.
+
+Only Glacio and Barnarda C have breathable air. Each destination except the Saturn Ring has an orbit without gravity, where space stations are allowed.
 
 The first nine come from GregTech Odyssey: the moons' surfaces are covered in their own stone and regolith, Io has seas of lava, Barnarda C has purple forests, the Saturn Ring is a field of floating rock, and the Solar Surface is a sea of lava. Glacio, Venus and Mercury come from Ad Astra's terrain: Glacio is a frozen world of snow and ice peaks, Venus has sand wastes and basalt barrens, and Mercury has lava deltas. Their ores yield coal, copper, iron, lapis lazuli, gold and diamonds, as vanilla's do. Ad Astra's mobs and structures are not included. Water evaporates everywhere except Barnarda C, the Saturn Ring and Glacio. Jupiter hangs in the sky over Io and Ganymede, Saturn over Enceladus, Titan and the Saturn Ring, and Charon over Pluto; from each orbit, the body below fills the view.
 
