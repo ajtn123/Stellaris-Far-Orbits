@@ -1,0 +1,11 @@
+{
+  "translation_key": "planet.stellaris_far_orbits.venus",
+  "dimension": "stellaris_far_orbits:venus",
+  "gravity": 8.87,
+  "has_oxygen": false,
+  "temperature": {
+    "dayTimeTemperature": 464,
+    "nightTimeTemperature": 464
+  },
+  "screen_order": 30.0
+}

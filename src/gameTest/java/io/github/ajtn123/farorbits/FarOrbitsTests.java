@@ -43,15 +43,27 @@ public final class FarOrbitsTests {
             return;
         }
         MinecraftServer server = event.getServer();
-        List<String> report = new ArrayList<>();
-        List<String> failures = new ArrayList<>(WorldChecks.checkData(server));
-        failures.addAll(WorldChecks.checkWorlds(server, report));
-        report.forEach(line -> LOGGER.info("Far Orbits verification: {}", line));
-        if (failures.isEmpty()) {
-            LOGGER.info("Far Orbits verification passed");
-        } else {
-            failures.forEach(failure -> LOGGER.error("Far Orbits verification failed: {}", failure));
-        }
-        server.halt(false);
+        // Generating every destination takes longer than the watchdog allows one tick. Off the server thread, chunk
+        // requests wait for the server thread, which keeps ticking meanwhile.
+        Thread thread = new Thread(() -> {
+            List<String> report = new ArrayList<>();
+            List<String> failures = new ArrayList<>();
+            try {
+                failures.addAll(server.submit(() -> WorldChecks.checkData(server)).join());
+                failures.addAll(WorldChecks.checkWorlds(server, report));
+            } catch (RuntimeException e) {
+                LOGGER.error("Far Orbits verification threw", e);
+                failures.add(e.toString());
+            }
+            report.forEach(line -> LOGGER.info("Far Orbits verification: {}", line));
+            if (failures.isEmpty()) {
+                LOGGER.info("Far Orbits verification passed");
+            } else {
+                failures.forEach(failure -> LOGGER.error("Far Orbits verification failed: {}", failure));
+            }
+            server.halt(false);
+        }, "Far Orbits verification");
+        thread.setDaemon(true);
+        thread.start();
     }
 }

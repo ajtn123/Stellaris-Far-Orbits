@@ -1,0 +1,13 @@
+{
+  "translation_key": "planet.stellaris_far_orbits.venus_orbit",
+  "dimension": "stellaris_far_orbits:venus_orbit",
+  "gravity": 0.5,
+  "has_oxygen": false,
+  "parent_planet": "stellaris_far_orbits:venus",
+  "allow_space_stations": true,
+  "temperature": {
+    "dayTimeTemperature": -270,
+    "nightTimeTemperature": -270
+  },
+  "screen_order": 31.0
+}

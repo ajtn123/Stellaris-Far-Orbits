@@ -1,0 +1,68 @@
+{
+  "has_precipitation": true,
+  "temperature": -0.7,
+  "downfall": 1.0,
+  "attributes": {
+    "minecraft:visual/sky_color": "#c0d8ff",
+    "minecraft:visual/fog_color": "#c0d8ff",
+    "minecraft:visual/water_fog_color": "#050533",
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    }
+  },
+  "effects": {
+    "water_color": "#3f76e4"
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [],
+    [
+      "minecraft:ice_spike",
+      "minecraft:ice_patch"
+    ],
+    [],
+    [
+      "stellaris_far_orbits:glacio_coal_ore",
+      "stellaris_far_orbits:glacio_copper_ore",
+      "stellaris_far_orbits:glacio_iron_ore",
+      "stellaris_far_orbits:glacio_lapis_ore",
+      "stellaris_far_orbits:glacio_deepslate_coal_ore",
+      "stellaris_far_orbits:glacio_deepslate_copper_ore",
+      "stellaris_far_orbits:glacio_deepslate_iron_ore",
+      "stellaris_far_orbits:glacio_deepslate_lapis_ore"
+    ],
+    [],
+    [],
+    [
+      "minecraft:glow_lichen"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ]
+}

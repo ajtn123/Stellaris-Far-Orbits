@@ -1,0 +1,11 @@
+{
+  "translation_key": "planet.stellaris_far_orbits.mercury",
+  "dimension": "stellaris_far_orbits:mercury",
+  "gravity": 3.7,
+  "has_oxygen": false,
+  "temperature": {
+    "dayTimeTemperature": 430,
+    "nightTimeTemperature": -180
+  },
+  "screen_order": 32.0
+}

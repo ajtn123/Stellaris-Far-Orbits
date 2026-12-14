@@ -1,0 +1,69 @@
+{
+  "has_precipitation": true,
+  "temperature": 1.6,
+  "downfall": 1.0,
+  "attributes": {
+    "minecraft:visual/sky_color": "#d18b52",
+    "minecraft:visual/fog_color": "#d18b52",
+    "minecraft:visual/water_fog_color": "#050533",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.014
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    }
+  },
+  "effects": {
+    "water_color": "#3f76e4"
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [],
+    [
+      "minecraft:basalt_pillar",
+      "minecraft:small_basalt_columns",
+      "minecraft:large_basalt_columns"
+    ],
+    [],
+    [
+      "minecraft:delta"
+    ],
+    [],
+    [
+      "stellaris_far_orbits:venus_coal_ore",
+      "stellaris_far_orbits:venus_diamond_ore",
+      "stellaris_far_orbits:venus_gold_ore",
+      "minecraft:ore_magma"
+    ],
+    [
+      "minecraft:spring_lava",
+      "minecraft:basalt_blobs"
+    ]
+  ]
+}

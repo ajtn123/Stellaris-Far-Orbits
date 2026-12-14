@@ -24,9 +24,19 @@ Adapted from it, with the changes listed in `scripts/port_gto_worlds.py`:
 - the Saturn Ring, Solar Surface and Solar Surface orbit dimensions and dimension types, the `saturn_ring_biome`, `solar_surface_biome` and `solar_surface_tartarite_biome` biomes, the `saturn_ring` and `solar_surface` noise settings, and the `asteroids` and `solar_surface_biomes` noises, under `data/stellaris_far_orbits/`;
 - the Saturn Ring's blocks and their Chinese names (`FarOrbitsBlocks`, `scripts/generate_resources.py`).
 
+## Ad Astra
+
+Ad Astra by Terrarium. Source: <https://github.com/terrarium-earth/Ad-Astra>, version 1.15.21 (revision `5a98666`). Ad Astra is under the Terrarium License v1 (`LICENSES/Terrarium-License-Ad-Astra.md`): its data files, under `resources/data/`, and its source code are licensed under the MIT License, and everything else, including its textures, models and translations, is All Rights Reserved. Far Orbits uses only MIT-licensed files.
+
+Adapted from it, under the MIT License, with the changes listed in `scripts/port_ad_astra_worlds.py`:
+
+- Glacio's, Venus's and Mercury's dimensions, dimension types, biomes, noise settings, density functions, ore features and stone replaceable tags, under `data/stellaris_far_orbits/`;
+- the blocks those use and their properties (`FarOrbitsBlocks`): map colours, ore experience and falling sand;
+- Glacio's gravity, oxygen and temperature in its planet record.
+
 ## Stellaris
 
 Copyright (c) 2026 st0x0ef. Licensed under the MIT License (`LICENSES/MIT-Stellaris.txt`). Source: <https://github.com/st0x0ef/stellaris-2.0>.
 
-- The block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`. They remain under the MIT License.
+- The block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`; the ores take the specks of Stellaris's moon iron ore. They remain under the MIT License.
 - The Sky Aesthetics configs under `assets/stellaris_far_orbits/sky_aesthetics/` follow the layout of Stellaris's own configs.

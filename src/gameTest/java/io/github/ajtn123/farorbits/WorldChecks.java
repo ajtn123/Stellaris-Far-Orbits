@@ -9,7 +9,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
@@ -52,8 +54,10 @@ final class WorldChecks {
      * @param biome      a biome the destination uses, for sampling its noise
      * @param evaporates whether water evaporates there
      * @param orbit      whether it has an orbit dimension
+     * @param oxygen     whether its air is breathable
      */
-    record Destination(String name, Supplier<Block> stone, String biome, Shape shape, boolean evaporates, boolean orbit) {}
+    record Destination(String name, Supplier<Block> stone, String biome, Shape shape, boolean evaporates, boolean orbit,
+                       boolean oxygen) {}
 
     /** Looked up late: blocks register after the test classes load. */
     static final List<Destination> DESTINATIONS = List.of(
@@ -63,14 +67,20 @@ final class WorldChecks {
             planet("enceladus", FarOrbitsBlocks.ENCELADUS_STONE::get),
             planet("titan", FarOrbitsBlocks.TITAN_STONE::get),
             planet("pluto", FarOrbitsBlocks.PLUTO_STONE::get),
-            new Destination("barnarda_c", () -> Blocks.STONE, "barnarda_c_biome", Shape.PLANET, false, true),
-            new Destination("saturn_ring", FarOrbitsBlocks.SATURN_RING_STONE::get, "saturn_ring_biome", Shape.ASTEROIDS, false, false),
-            new Destination("solar_surface", () -> Blocks.LAVA, "solar_surface_biome", Shape.FLUID_SEA, true, true));
+            new Destination("barnarda_c", () -> Blocks.STONE, "barnarda_c_biome", Shape.PLANET, false, true, false),
+            new Destination("saturn_ring", FarOrbitsBlocks.SATURN_RING_STONE::get, "saturn_ring_biome", Shape.ASTEROIDS, false, false, false),
+            new Destination("solar_surface", () -> Blocks.LAVA, "solar_surface_biome", Shape.FLUID_SEA, true, true, false),
+            new Destination("glacio", FarOrbitsBlocks.GLACIO_STONE::get, "glacio_snowy_barrens", Shape.PLANET, false, true, true),
+            new Destination("venus", FarOrbitsBlocks.VENUS_STONE::get, "venus_wastelands", Shape.PLANET, true, true, false),
+            new Destination("mercury", FarOrbitsBlocks.MERCURY_STONE::get, "mercury_deltas", Shape.PLANET, true, true, false));
+
+    /** Destinations with ores of their own, which the sampled columns should cut through. */
+    private static final java.util.Set<String> HAS_ORES = java.util.Set.of("glacio", "venus", "mercury");
 
     private WorldChecks() {}
 
     private static Destination planet(String name, Supplier<Block> stone) {
-        return new Destination(name, stone, name + "_biome", Shape.PLANET, true, true);
+        return new Destination(name, stone, name + "_biome", Shape.PLANET, true, true, false);
     }
 
     private static <T> ResourceKey<T> key(ResourceKey<? extends net.minecraft.core.Registry<T>> registry, String name) {
@@ -139,7 +149,21 @@ final class WorldChecks {
         return failures;
     }
 
-    /** Generates each destination in a running server and checks its terrain, rules and planet record. */
+    /**
+     * Generates a chunk without blocking the server thread, which keeps ticking. Call it off the server thread. A
+     * forced ticket holds the chunk until it has loaded; the default ticket can expire first.
+     */
+    private static ChunkAccess chunk(ServerLevel level, int x, int z) {
+        MinecraftServer server = level.getServer();
+        ChunkPos pos = new ChunkPos(x, z);
+        var chunks = level.getChunkSource();
+        server.submit(() -> chunks.addTicketAndLoadWithRadius(TicketType.FORCED, pos, 0)).join().join();
+        ChunkAccess chunk = server.submit(() -> level.getChunk(x, z)).join();
+        server.execute(() -> chunks.removeTicketWithRadius(TicketType.FORCED, pos, 0));
+        return chunk;
+    }
+
+    /** Generates each destination in a running server and checks its terrain, rules and planet record. Runs off the server thread. */
     static List<String> checkWorlds(MinecraftServer server, List<String> report) {
         List<String> failures = new ArrayList<>();
         for (Destination destination : DESTINATIONS) {
@@ -158,9 +182,10 @@ final class WorldChecks {
             int highest = level.getMinY();
             boolean stone = false;
             boolean bedrock = false;
+            Map<String, Integer> ores = new TreeMap<>();
             for (int cx = -24; cx <= 24; cx += 12) {
                 for (int cz = -24; cz <= 24; cz += 12) {
-                    ChunkAccess chunk = level.getChunk(cx, cz, ChunkStatus.FULL, true);
+                    ChunkAccess chunk = chunk(level, cx, cz);
                     for (int x = 0; x < 16; x += 5) {
                         for (int z = 0; z < 16; z += 5) {
                             columns++;
@@ -179,13 +204,20 @@ final class WorldChecks {
                                 Block block = chunk.getBlockState(new BlockPos(surface.getX(), y, surface.getZ())).getBlock();
                                 stone |= block == stoneBlock;
                                 bedrock |= block == Blocks.BEDROCK;
+                                var blockId = BuiltInRegistries.BLOCK.getKey(block);
+                                if (blockId.getNamespace().equals(FarOrbits.MOD_ID) && blockId.getPath().endsWith("_ore")) {
+                                    ores.merge(blockId.getPath(), 1, Integer::sum);
+                                }
                             }
                         }
                     }
                 }
             }
             report.add(name + ": " + land + " of " + columns + " columns at or above sea level, " + empty + " empty, highest "
-                    + highest + ", tops " + surfaceBlocks);
+                    + highest + ", tops " + surfaceBlocks + (ores.isEmpty() ? "" : ", ores " + ores));
+            if (HAS_ORES.contains(name) && ores.isEmpty()) {
+                failures.add(name + " has none of its ores in the sampled columns");
+            }
             if (!stone) {
                 failures.add(name + " has no " + id(stoneBlock));
             }
@@ -221,8 +253,8 @@ final class WorldChecks {
                 failures.add(name + " water evaporation is " + evaporates);
             }
             Planet planet = PlanetsData.getPlanet(level.dimension());
-            if (planet == null || planet.hasOxygen()) {
-                failures.add(name + " needs a planet record without oxygen");
+            if (planet == null || planet.hasOxygen() != destination.oxygen()) {
+                failures.add(name + " needs a planet record " + (destination.oxygen() ? "with" : "without") + " oxygen");
             }
 
             if (!destination.orbit()) {
@@ -233,7 +265,7 @@ final class WorldChecks {
                 failures.add("Dimension " + name + "_orbit did not load");
                 continue;
             }
-            ChunkAccess space = orbit.getChunk(0, 0, ChunkStatus.FULL, true);
+            ChunkAccess space = chunk(orbit, 0, 0);
             if (space.getHeight(Heightmap.Types.WORLD_SURFACE, 8, 8) > orbit.getMinY()) {
                 failures.add(name + "_orbit is not empty space");
             }

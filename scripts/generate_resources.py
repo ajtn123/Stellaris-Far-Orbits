@@ -8,7 +8,8 @@ values for each body. Values chosen for gameplay: Barnarda C, which is fictional
 gravity and the ring particles' temperatures; and the Solar Surface, whose real gravity (274 m/s^2) would be
 unplayable and which gets three times Earth's. Orbits follow Stellaris's Earth orbit: 0.5 gravity, no oxygen,
 -270 degrees (400 near the Sun), space stations allowed, and the surface as the parent planet. The Saturn Ring has no
-orbit of its own, as in GTO.
+orbit of its own, as in GTO. Glacio is fictional and keeps Ad Astra's values (MIT data); Venus and Mercury use
+published values.
 The sky configs follow the layout of Stellaris's own Sky Aesthetics configs (MIT).
 """
 import json
@@ -30,6 +31,10 @@ PLANETS = {
     "saturn_ring": ("Saturn Ring", "土星环", 0.5, -180, -200, False, 9.54, (0.0, 0.0, 0.0), False),
     # Distance 0: the Sun is underfoot, so no sun is drawn.
     "solar_surface": ("Solar Surface", "太阳表面", 29.4, 5500, 5500, False, 0.0, (0.35, 0.12, 0.02), True),
+    # Glacio circles Proxima Centauri, a dim red dwarf: its sun is drawn as large as the Sun from Earth.
+    "glacio": ("Glacio", "霜原星", 3.721, -20, -20, True, 1.0, (0.75, 0.85, 1.0), True),
+    "venus": ("Venus", "金星", 8.87, 464, 464, False, 0.72, (0.85, 0.62, 0.32), True),
+    "mercury": ("Mercury", "水星", 3.7, 430, -180, False, 0.39, (0.0, 0.0, 0.0), False),
 }
 NO_ORBIT = {"saturn_ring"}
 ORBIT_TEMPERATURE = {"solar_surface": 400}
@@ -52,9 +57,83 @@ BLOCKS = {
     "saturn_ring_stone": ("Saturn Ring Stone", "土星环岩石", "stone"),
     "saturn_ring_grunt": ("Saturn Ring Regolith", "土星环碎岩", "surface"),
     "sky_stone": ("Sky Stone", "天穹石", "stone"),
+    "glacio_stone": ("Glacio Stone", "霜原星岩石", "stone"),
+    "permafrost": ("Permafrost", "永冻土", "stone"),
+    "glacio_coal_ore": ("Glacio Coal Ore", "霜原星煤矿石", "ore"),
+    "glacio_copper_ore": ("Glacio Copper Ore", "霜原星铜矿石", "ore"),
+    "glacio_iron_ore": ("Glacio Iron Ore", "霜原星铁矿石", "ore"),
+    "glacio_lapis_ore": ("Glacio Lapis Lazuli Ore", "霜原星青金石矿石", "ore"),
+    "venus_stone": ("Venus Stone", "金星岩石", "stone"),
+    "venus_sand": ("Venus Sand", "金星沙子", "surface"),
+    "venus_sandstone": ("Venus Sandstone", "金星砂岩", "stone"),
+    "venus_coal_ore": ("Venus Coal Ore", "金星煤矿石", "ore"),
+    "venus_gold_ore": ("Venus Gold Ore", "金星金矿石", "ore"),
+    "venus_diamond_ore": ("Venus Diamond Ore", "金星钻石矿石", "ore"),
+    "mercury_stone": ("Mercury Stone", "水星岩石", "stone"),
+    "mercury_iron_ore": ("Mercury Iron Ore", "水星铁矿石", "ore"),
 }
 
-MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe"}
+# Ores drop what vanilla's do. mineral: (drop, drop count or None, tool tier tag, smelting result, experience)
+MINERALS = {
+    "coal": ("minecraft:coal", None, None, "minecraft:coal", 0.1),
+    "copper": ("minecraft:raw_copper", (2.0, 5.0), "needs_stone_tool", "minecraft:copper_ingot", 0.7),
+    "iron": ("minecraft:raw_iron", None, "needs_stone_tool", "minecraft:iron_ingot", 0.7),
+    "lapis": ("minecraft:lapis_lazuli", (4.0, 9.0), "needs_stone_tool", "minecraft:lapis_lazuli", 0.2),
+    "gold": ("minecraft:raw_gold", None, "needs_iron_tool", "minecraft:gold_ingot", 1.0),
+    "diamond": ("minecraft:diamond", None, "needs_iron_tool", "minecraft:diamond", 1.0),
+}
+
+MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe", "ore": "pickaxe"}
+
+
+def mineral(bid):
+    return bid.rsplit("_", 2)[-2]
+
+
+def ore_loot(bid):
+    drop, count, *_ = MINERALS[mineral(bid)]
+    functions = []
+    if count:
+        functions.append({"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": count[0], "max": count[1]}, "add": False})
+    functions.append({"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"})
+    functions.append({"function": "minecraft:explosion_decay"})
+    silk_touch = {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [
+        {"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}
+    return {"type": "minecraft:alternatives", "children": [
+        {"type": "minecraft:item", "name": f"{NS}:{bid}", "conditions": [silk_touch]},
+        {"type": "minecraft:item", "name": drop, "functions": functions},
+    ]}
+
+
+def ores():
+    """Smelting recipes and the vanilla and common ore tags."""
+    tags = {}
+    for bid, (_, _, kind) in BLOCKS.items():
+        if kind != "ore":
+            continue
+        name = mineral(bid)
+        _, _, tier, result, experience = MINERALS[name]
+        group = result.split(":", 1)[1]
+        for recipe, time in (("smelting", 200), ("blasting", 100)):
+            write(f"data/{NS}/recipe/{group}_from_{recipe}_{bid}.json", {
+                "type": f"minecraft:{recipe}",
+                "category": "misc",
+                "cookingtime": time,
+                "experience": experience,
+                "group": group,
+                "ingredient": f"{NS}:{bid}",
+                "result": {"id": result},
+            })
+        vanilla = "lapis" if name == "lapis" else name
+        for tag in (f"minecraft:{vanilla}_ores", f"c:ores/{name}", "c:ores"):
+            tags.setdefault(tag, []).append(f"{NS}:{bid}")
+        if tier:
+            tags.setdefault(f"minecraft:{tier}", []).append(f"{NS}:{bid}")
+    for tag, values in tags.items():
+        namespace, path = tag.split(":")
+        write(f"data/{namespace}/tags/block/{path}.json", {"replace": False, "values": values})
+        if not path.startswith("needs_"):
+            write(f"data/{namespace}/tags/item/{path}.json", {"replace": False, "values": values})
 
 
 def write(path, data):
@@ -152,8 +231,10 @@ def block_assets():
             "pools": [{
                 "rolls": 1.0,
                 "bonus_rolls": 0.0,
-                "entries": [{"type": "minecraft:item", "name": f"{NS}:{bid}"}],
-                "conditions": [{"condition": "minecraft:survives_explosion"}],
+                **({"entries": [ore_loot(bid)]} if kind == "ore" else {
+                    "entries": [{"type": "minecraft:item", "name": f"{NS}:{bid}"}],
+                    "conditions": [{"condition": "minecraft:survives_explosion"}],
+                }),
             }],
         })
         tags.setdefault(MINEABLE[kind], []).append(f"{NS}:{bid}")
@@ -181,6 +262,7 @@ def main():
     planet_records()
     skies()
     block_assets()
+    ores()
     languages()
     print(f"Wrote resources for {len(PLANETS)} planets and {len(BLOCKS)} blocks")
 

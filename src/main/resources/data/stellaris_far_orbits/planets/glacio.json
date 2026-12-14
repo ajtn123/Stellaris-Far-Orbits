@@ -1,0 +1,11 @@
+{
+  "translation_key": "planet.stellaris_far_orbits.glacio",
+  "dimension": "stellaris_far_orbits:glacio",
+  "gravity": 3.721,
+  "has_oxygen": true,
+  "temperature": {
+    "dayTimeTemperature": -20,
+    "nightTimeTemperature": -20
+  },
+  "screen_order": 28.0
+}
