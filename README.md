@@ -19,7 +19,7 @@ An unofficial add-on for [Stellaris](https://github.com/st0x0ef/stellaris-2.0) t
 
 Only Glacio has breathable air. Each destination except the Saturn Ring has an orbit like Stellaris's Earth orbit, where space stations are allowed.
 
-The first nine come from GregTech Odyssey: the moons' surfaces are covered in their own stone and regolith, Io has seas of lava, Barnarda C has purple forests, the Saturn Ring is a field of floating rock, and the Solar Surface is a sea of lava. Glacio, Venus and Mercury come from Ad Astra's terrain: Glacio is a frozen world of snow and ice peaks, Venus has sand wastes and basalt barrens, and Mercury has lava deltas. Their ores yield coal, copper, iron, lapis lazuli, gold and diamonds, as vanilla's do. Ad Astra's mobs and structures are not included. Water evaporates everywhere except Barnarda C, the Saturn Ring and Glacio.
+The first nine come from GregTech Odyssey: the moons' surfaces are covered in their own stone and regolith, Io has seas of lava, Barnarda C has purple forests, the Saturn Ring is a field of floating rock, and the Solar Surface is a sea of lava. Glacio, Venus and Mercury come from Ad Astra's terrain: Glacio is a frozen world of snow and ice peaks, Venus has sand wastes and basalt barrens, and Mercury has lava deltas. Their ores yield coal, copper, iron, lapis lazuli, gold and diamonds, as vanilla's do. Ad Astra's mobs and structures are not included. Water evaporates everywhere except Barnarda C, the Saturn Ring and Glacio. Jupiter hangs in the sky over Io and Ganymede, Saturn over Enceladus, Titan and the Saturn Ring, and Charon over Pluto; from each orbit, the body below fills the view.
 
 Far Orbits only adds the places. It doesn't decide how players reach them: Stellaris's rockets can fly to every destination. Modpacks can add their own travel rules.
 
@@ -32,7 +32,7 @@ The data is generated. Edit the scripts and run them again rather than editing t
 - `scripts/port_gto_worlds.py <GTOCore checkout> <GTOCore-Main checkout>` converts GregTech Odyssey's dimensions, biomes and terrain from [GTOCore](https://github.com/GregTech-Odyssey/GTOCore) at `3121e23` and [GTOCore-Main](https://github.com/GregTech-Odyssey/GTOCore-Main) at `c63ceb70`.
 - `scripts/port_ad_astra_worlds.py <Ad Astra checkout>` converts Glacio, Venus and Mercury from [Ad Astra](https://github.com/terrarium-earth/Ad-Astra) 1.15.21's MIT-licensed data.
 - `scripts/generate_resources.py` writes the Stellaris planet records, the Sky Aesthetics configs, the block models, loot tables, smelting recipes, tags and translations.
-- `scripts/make_textures.py <Stellaris jar>` recolours Stellaris's textures into the block textures. It needs Pillow.
+- `scripts/make_textures.py <Stellaris jar>` recolours Stellaris's textures into the block, sky and planet bar textures. It needs Pillow.
 
 `./gradlew runGameTestServer` checks the data and each destination's terrain noise. `./gradlew runServer -Pverify` generates every destination on a development server, checks its terrain and rules, and stops.
 

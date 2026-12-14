@@ -37,6 +37,17 @@ PLANETS = {
     "mercury": ("Mercury", "水星", 3.7, 430, -180, False, 0.39, (0.0, 0.0, 0.0), False),
 }
 NO_ORBIT = {"saturn_ring"}
+
+# Bodies in each surface's night sky: (texture, size). Sizes follow Stellaris, which draws Earth from the Moon (about
+# 2 degrees) at 50, scaled by apparent size and capped at 150.
+SKY_OBJECTS = {
+    "io": [("jupiter", 150.0)],
+    "ganymede": [("jupiter", 150.0)],
+    "enceladus": [("saturn", 150.0)],
+    "titan": [("saturn", 140.0)],
+    "pluto": [("charon", 90.0)],
+    "saturn_ring": [("saturn", 150.0)],
+}
 ORBIT_TEMPERATURE = {"solar_surface": 400}
 
 # id: (English name, Chinese name from GTOCore's GTOBlocks, kind)
@@ -150,6 +161,7 @@ def planet_records():
             "gravity": gravity,
             "has_oxygen": oxygen,
             "temperature": {"dayTimeTemperature": day, "nightTimeTemperature": night},
+            "planet_bar": f"{NS}:textures/planet_bar/{pid}_planet_bar.png",
             "screen_order": 10.0 + order * 2,
         })
         if pid in NO_ORBIT:
@@ -163,11 +175,25 @@ def planet_records():
             "parent_planet": f"{NS}:{pid}",
             "allow_space_stations": True,
             "temperature": {"dayTimeTemperature": temperature, "nightTimeTemperature": temperature},
+            "planet_bar": "stellaris:textures/planet_bar/orbit_planet_bar.png",
             "screen_order": 11.0 + order * 2,
         })
 
 
-def sky(world, sky_rgb, sun_size, atmosphere):
+def sky_object(texture, size, below):
+    """A body in the sky, laid out like Stellaris's: overhead at night, or filling the view below an orbit."""
+    return {
+        "texture": f"{NS}:{texture}",
+        "blend": True,
+        "size": size,
+        "rotation": [0.0, 0.0, 180.0] if below else [20.0, 0.0, 0.0],
+        "object_rotation": [0.0, 0.0, 0.0],
+        "height": 100,
+        "rotation_type": "DAY" if below else "NIGHT",
+    }
+
+
+def sky(world, sky_rgb, sun_size, atmosphere, objects=()):
     return {
         "world": world,
         "id": world,
@@ -189,7 +215,7 @@ def sky(world, sky_rgb, sun_size, atmosphere):
             "scale": 0.12,
             "color": [220, 235, 255],
         },
-        "sky_objects": [],
+        "sky_objects": list(objects),
     }
 
 
@@ -197,11 +223,13 @@ def skies():
     for pid, (*_, distance, sky_rgb, atmosphere) in PLANETS.items():
         # Stellaris draws the Sun at 27 from Earth orbit; scale it with distance from the star.
         sun = round(max(1.0, min(30.0, 27.0 / distance)), 1) if distance else 0
-        write(f"assets/{NS}/sky_aesthetics/{pid}.json", sky(f"{NS}:{pid}", sky_rgb, sun, atmosphere))
+        objects = [sky_object(texture, size, False) for texture, size in SKY_OBJECTS.get(pid, [])]
+        write(f"assets/{NS}/sky_aesthetics/{pid}.json", sky(f"{NS}:{pid}", sky_rgb, sun, atmosphere, objects))
         if pid in NO_ORBIT:
             continue
         sun = sun or 30.0
-        write(f"assets/{NS}/sky_aesthetics/{pid}_orbit.json", sky(f"{NS}:{pid}_orbit", (0.0, 0.0, 0.0), sun, False))
+        write(f"assets/{NS}/sky_aesthetics/{pid}_orbit.json", sky(f"{NS}:{pid}_orbit", (0.0, 0.0, 0.0), sun, False,
+                                                                     [sky_object(pid, 200.0, True)]))
 
 
 def block_assets():

@@ -9,5 +9,6 @@
     "dayTimeTemperature": -270,
     "nightTimeTemperature": -270
   },
+  "planet_bar": "stellaris:textures/planet_bar/orbit_planet_bar.png",
   "screen_order": 31.0
 }

@@ -42,5 +42,23 @@
       255
     ]
   },
-  "sky_objects": []
+  "sky_objects": [
+    {
+      "texture": "stellaris_far_orbits:barnarda_c",
+      "blend": true,
+      "size": 200.0,
+      "rotation": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "object_rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "height": 100,
+      "rotation_type": "DAY"
+    }
+  ]
 }

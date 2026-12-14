@@ -38,5 +38,5 @@ Adapted from it, under the MIT License, with the changes listed in `scripts/port
 
 Copyright (c) 2026 st0x0ef. Licensed under the MIT License (`LICENSES/MIT-Stellaris.txt`). Source: <https://github.com/st0x0ef/stellaris-2.0>.
 
-- The block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`; the ores take the specks of Stellaris's moon iron ore. They remain under the MIT License.
+- The block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`; the ores take the specks of Stellaris's moon iron ore. The sky textures under `textures/environment/celestial/` are Stellaris's Earth and Mars recoloured, with bands drawn on them for Jupiter and Saturn, and the planet bars under `textures/planet_bar/` are Stellaris's Moon bar with its ground recoloured. They remain under the MIT License.
 - The Sky Aesthetics configs under `assets/stellaris_far_orbits/sky_aesthetics/` follow the layout of Stellaris's own configs.

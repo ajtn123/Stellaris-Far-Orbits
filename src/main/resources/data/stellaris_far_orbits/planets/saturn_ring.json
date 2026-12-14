@@ -7,5 +7,6 @@
     "dayTimeTemperature": -180,
     "nightTimeTemperature": -200
   },
+  "planet_bar": "stellaris_far_orbits:textures/planet_bar/saturn_ring_planet_bar.png",
   "screen_order": 24.0
 }

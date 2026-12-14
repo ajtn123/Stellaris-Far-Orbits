@@ -7,5 +7,6 @@
     "dayTimeTemperature": 464,
     "nightTimeTemperature": 464
   },
+  "planet_bar": "stellaris_far_orbits:textures/planet_bar/venus_planet_bar.png",
   "screen_order": 30.0
 }

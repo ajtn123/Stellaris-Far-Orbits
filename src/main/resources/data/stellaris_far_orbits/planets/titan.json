@@ -7,5 +7,6 @@
     "dayTimeTemperature": -179,
     "nightTimeTemperature": -179
   },
+  "planet_bar": "stellaris_far_orbits:textures/planet_bar/titan_planet_bar.png",
   "screen_order": 18.0
 }
