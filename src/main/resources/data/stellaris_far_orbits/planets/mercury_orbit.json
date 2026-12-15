@@ -10,5 +10,11 @@
     "nightTimeTemperature": -270
   },
   "planet_bar": "stellaris:textures/planet_bar/orbit_planet_bar.png",
-  "screen_order": 33.0
+  "screen_order": 33.0,
+  "travel": {
+    "orbit": {
+      "around": "stellaris_far_orbits:mercury",
+      "distance": 1
+    }
+  }
 }

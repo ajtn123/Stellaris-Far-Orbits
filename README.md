@@ -23,7 +23,7 @@ Only Glacio and Barnarda C have breathable air. Each destination except the Satu
 
 The first nine come from GregTech Odyssey: the moons' surfaces are covered in their own stone and regolith, Io has seas of lava, Barnarda C has purple forests, the Saturn Ring is a field of floating rock, and the Solar Surface is a sea of lava. Glacio, Venus and Mercury come from Ad Astra's terrain: Glacio is a frozen world of snow and ice peaks, Venus has sand wastes and basalt barrens, and Mercury has lava deltas. Their ores yield coal, copper, iron, lapis lazuli, gold and diamonds, as vanilla's do. Ad Astra's mobs and structures are not included. Water evaporates everywhere except Barnarda C, the Saturn Ring and Glacio. Jupiter hangs in the sky over Io and Ganymede, Saturn over Enceladus, Titan and the Saturn Ring, and Charon over Pluto; from each orbit, the body below fills the view.
 
-Far Orbits only adds the places. It doesn't decide how players reach them: Stellaris's rockets can fly to every destination. Modpacks can add their own travel rules.
+The planet records include Stellaris 2.1 travel distances. Each orbit is one unit from its surface. Surfaces share Stellaris's Sun as the route origin, with 100 units per AU and distinct distances for the moons of each gas giant. Glacio and Barnarda C use game distances of 5,000 and 6,500 units. Long trips require a pack with extended rocket range. Stellaris 2.0.11 ignores the travel fields.
 
 ## Building
 
