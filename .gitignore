@@ -1,7 +1,10 @@
-.gradle/
-build/
-run/
-.idea/
-*.iml
-out/
-__pycache__/
+local/
+
+**/.gradle/
+**/build/
+**/run/
+
+**/__pycache__/
+**/.cache/
+**/node_modules/
+**/.kotlin/
