@@ -85,6 +85,8 @@ BLOCKS = {
     "venus_gold_ore": ("Venus Gold Ore", "金星金矿石", "ore"),
     "venus_diamond_ore": ("Venus Diamond Ore", "金星钻石矿石", "ore"),
     "mercury_stone": ("Mercury Stone", "水星岩石", "stone"),
+    "moon_cheese_ore": ("Moon Cheese Ore", "月球奶酪矿石", "ore"),
+    "cheese_block": ("Cheese Block", "奶酪块", "cheese"),
     "mercury_iron_ore": ("Mercury Iron Ore", "水星铁矿石", "ore"),
 }
 
@@ -95,10 +97,11 @@ MINERALS = {
     "iron": ("minecraft:raw_iron", None, "needs_stone_tool", "minecraft:iron_ingot", 0.7),
     "lapis": ("minecraft:lapis_lazuli", (4.0, 9.0), "needs_stone_tool", "minecraft:lapis_lazuli", 0.2),
     "gold": ("minecraft:raw_gold", None, "needs_iron_tool", "minecraft:gold_ingot", 1.0),
+    "cheese": (f"{NS}:cheese", None, None, None, 0),
     "diamond": ("minecraft:diamond", None, "needs_iron_tool", "minecraft:diamond", 1.0),
 }
 
-MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe", "ore": "pickaxe"}
+MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe", "ore": "pickaxe", "cheese": "axe"}
 
 
 def mineral(bid):
@@ -128,6 +131,10 @@ def ores():
             continue
         name = mineral(bid)
         _, _, tier, result, experience = MINERALS[name]
+        if not result:
+            for tag in (f"c:ores/{name}", "c:ores"):
+                tags.setdefault(tag, []).append(f"{NS}:{bid}")
+            continue
         group = result.split(":", 1)[1]
         for recipe, time in (("smelting", 200), ("blasting", 100)):
             write(f"data/{NS}/recipe/{group}_from_{recipe}_{bid}.json", {
@@ -284,12 +291,31 @@ def block_assets():
         write(f"data/minecraft/tags/block/mineable/{tool}.json", {"replace": False, "values": values})
 
 
+def cheese():
+    item = f"{NS}:cheese"
+    block = f"{NS}:cheese_block"
+    write(f"assets/{NS}/items/cheese.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/cheese"}})
+    write(f"assets/{NS}/models/item/cheese.json", {
+        "parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/cheese"},
+    })
+    write(f"data/{NS}/recipe/cheese_block.json", {
+        "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["###"] * 3,
+        "key": {"#": item}, "result": {"id": block},
+    })
+    write(f"data/{NS}/recipe/cheese_from_block.json", {
+        "type": "minecraft:crafting_shapeless", "category": "misc",
+        "ingredients": [block], "result": {"id": item, "count": 9},
+    })
+
+
 def languages():
     en = {"itemGroup.stellaris_far_orbits": "Far Orbits"}
     zh = {"itemGroup.stellaris_far_orbits": "远轨"}
     for bid, (en_name, zh_name, _) in BLOCKS.items():
         en[f"block.{NS}.{bid}"] = en_name
         zh[f"block.{NS}.{bid}"] = zh_name
+    en[f"item.{NS}.cheese"] = "Cheese"
+    zh[f"item.{NS}.cheese"] = "奶酪"
     for pid, (en_name, zh_name, *_) in PLANETS.items():
         en[f"planet.{NS}.{pid}"] = en_name
         zh[f"planet.{NS}.{pid}"] = zh_name
@@ -305,6 +331,7 @@ def main():
     skies()
     block_assets()
     ores()
+    cheese()
     languages()
     print(f"Wrote resources for {len(PLANETS)} planets and {len(BLOCKS)} blocks")
 

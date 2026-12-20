@@ -13,7 +13,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 NS = "stellaris_far_orbits"
 ASSETS = Path(__file__).resolve().parent.parent / "src" / "main" / "resources" / "assets" / NS / "textures"
@@ -156,6 +156,34 @@ def bands(image, colour, band):
     return image
 
 
+def cheese_textures(plain, specks):
+    ore(plain.convert("RGBA"), specks, plain, (255, 191, 59)).save(OUT / "moon_cheese_ore.png", optimize=True)
+    block = Image.new("RGB", (16, 16), "#edb545")
+    draw = ImageDraw.Draw(block)
+    for y in range(16):
+        for x in range(16):
+            delta = (x * 13 + y * 7 + x * y) % 13
+            draw.point((x, y), (237 + delta, 181 + delta, 62 + delta))
+    for x, y, size in ((1, 2, 3), (9, 1, 2), (6, 7, 2), (12, 6, 3), (2, 12, 2), (9, 11, 3)):
+        draw.ellipse((x, y, x + size, y + size + 1), fill="#ffe38e")
+        draw.ellipse((x, y, x + size, y + size), fill="#c67722")
+        draw.point((x + 1, y), fill="#9e501d")
+    block.save(OUT / "cheese_block.png", optimize=True)
+
+    # A small wedge with a bright top and a darker rind.
+    wedge = Image.new("RGBA", (16, 16))
+    draw = ImageDraw.Draw(wedge)
+    draw.polygon([(0, 8), (10, 2), (14, 4), (15, 7), (15, 12), (1, 14), (0, 13)], fill="#713e1c")
+    draw.polygon([(1, 9), (10, 3), (13, 4), (14, 7)], fill="#ffe486")
+    draw.polygon([(1, 9), (14, 7), (14, 11), (1, 13)], fill="#efa82e")
+    draw.line([(1, 9), (14, 7)], fill="#fff0a8")
+    for x, y in ((4, 10), (10, 9), (9, 5)):
+        draw.rectangle((x, y, x + 1, y + 1), fill="#b5601c")
+        draw.point((x, y + 1), fill="#d3821c")
+    (ASSETS / "item").mkdir(exist_ok=True)
+    wedge.save(ASSETS / "item/cheese.png", optimize=True)
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -170,6 +198,7 @@ def main():
         plain = Image.open(io.BytesIO(jar.read(STONE)))
         for name, (stone, colour) in ORES.items():
             ore(made[stone], specks, plain, colour).save(OUT / f"{name}.png", optimize=True)
+        cheese_textures(plain, specks)
         celestial = ASSETS / "environment" / "celestial"
         celestial.mkdir(parents=True, exist_ok=True)
         for name, (source, colour, band) in CELESTIAL.items():
@@ -188,7 +217,7 @@ def main():
                     if sum(abs(a - b) for a, b in zip(bar.getpixel((x, y))[:3], orbit_bar.convert("RGBA").getpixel((x, y))[:3])) > 40:
                         bar.putpixel((x, y), ground.getpixel((x, y)))
             bar.save(bars / f"{name}_planet_bar.png", optimize=True)
-    print(f"Wrote {len(TEXTURES) + len(ORES)} block, {len(CELESTIAL)} sky and {len(BARS)} planet bar textures")
+    print(f"Wrote {len(TEXTURES) + len(ORES) + 2} block, one item, {len(CELESTIAL)} sky and {len(BARS)} planet bar textures")
 
 
 if __name__ == "__main__":

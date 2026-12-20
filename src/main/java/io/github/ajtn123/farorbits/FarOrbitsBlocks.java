@@ -5,7 +5,7 @@
 // blocks follow GTOCore-Main's GTOBlocks in the same way. Sky Stone stands in for Ad Astra's block of that name (MIT
 // code), which the Saturn Ring's terrain uses; like Ad Astra's, it copies vanilla stone. Glacio's, Venus's and
 // Mercury's blocks follow Ad Astra 1.15.21's ModBlocks (MIT code, Terrarium License v1): their map colours, the ores'
-// experience, and Venus Sand falling.
+// experience, and Venus Sand falling. Lunar cheese follows the food, block and ore properties in ModItems and ModBlocks.
 package io.github.ajtn123.farorbits;
 
 import net.minecraft.core.registries.Registries;
@@ -15,6 +15,7 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -74,6 +75,15 @@ public final class FarOrbitsBlocks {
     public static final DeferredBlock<DropExperienceBlock> VENUS_DIAMOND_ORE = ore("venus_diamond_ore", UniformInt.of(3, 7));
     public static final DeferredBlock<Block> MERCURY_STONE = stone("mercury_stone", MapColor.TERRACOTTA_PURPLE);
     public static final DeferredBlock<DropExperienceBlock> MERCURY_IRON_ORE = ore("mercury_iron_ore", ConstantInt.ZERO);
+    public static final DeferredBlock<DropExperienceBlock> MOON_CHEESE_ORE = ore("moon_cheese_ore", UniformInt.of(0, 2));
+    public static final DeferredBlock<Block> CHEESE_BLOCK = block("cheese_block", Block::new,
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SPONGE).sound(net.minecraft.world.level.block.SoundType.SLIME_BLOCK));
+    public static final DeferredItem<Item> CHEESE = ITEMS.registerSimpleItem("cheese",
+            properties -> properties.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(1.0F).build()));
+
+    static {
+        TAB_ITEMS.add(CHEESE);
+    }
 
     public static final DeferredBlock<RotatedPillarBlock> BARNARDA_C_LOG = block("barnarda_c_log", RotatedPillarBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS)
