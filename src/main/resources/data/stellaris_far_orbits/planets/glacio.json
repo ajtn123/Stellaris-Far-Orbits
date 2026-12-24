@@ -8,11 +8,5 @@
     "nightTimeTemperature": -28
   },
   "planet_bar": "stellaris_far_orbits:textures/planet_bar/glacio_planet_bar.png",
-  "screen_order": 28.0,
-  "travel": {
-    "orbit": {
-      "around": "stellaris:sun",
-      "distance": 5000
-    }
-  }
+  "screen_order": 28.0
 }

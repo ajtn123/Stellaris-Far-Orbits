@@ -8,11 +8,5 @@
     "nightTimeTemperature": -143
   },
   "planet_bar": "stellaris_far_orbits:textures/planet_bar/ceres_planet_bar.png",
-  "screen_order": 10.0,
-  "travel": {
-    "orbit": {
-      "around": "stellaris:sun",
-      "distance": 277
-    }
-  }
+  "screen_order": 10.0
 }

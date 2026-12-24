@@ -10,11 +10,5 @@
     "nightTimeTemperature": -270
   },
   "planet_bar": "stellaris:textures/planet_bar/orbit_planet_bar.png",
-  "screen_order": 31.0,
-  "travel": {
-    "orbit": {
-      "around": "stellaris_far_orbits:venus",
-      "distance": 1
-    }
-  }
+  "screen_order": 31.0
 }

@@ -3,7 +3,7 @@
 
 Usage: python scripts/generate_resources.py
 
-Planet records use Stellaris 2.0.11's format. Gravity is in m/s^2 and temperatures in degrees Celsius.
+Planet records use Stellaris 2.0.12's format. Gravity is in m/s^2 and temperatures in degrees Celsius.
 
 Real bodies use published surface gravity and day and night temperatures. The fictional Barnarda C and Glacio keep
 GTO's and Ad Astra's values: GTO's planet records in GTOCore 3121e23 (LGPL-3.0, data/ad_astra/planets) and Ad Astra
@@ -164,16 +164,8 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
-# Stellaris 2.1's travel graph uses dimension IDs. Jupiter and Saturn have no
-# surface records, so give their destinations distinct lanes around the Sun.
-# The two interstellar lanes are gameplay distances, independent of sky size.
-TRAVEL_LANES = {"ganymede": 523, "enceladus": 957, "titan": 960,
-                "glacio": 5000, "barnarda_c": 6500}
-
-
 def planet_records():
-    for order, (pid, (_, _, gravity, day, night, oxygen, au, _, _)) in enumerate(PLANETS.items()):
-        distance = TRAVEL_LANES.get(pid, round(au * 100))
+    for order, (pid, (_, _, gravity, day, night, oxygen, *_)) in enumerate(PLANETS.items()):
         write(f"data/{NS}/planets/{pid}.json", {
             "translation_key": f"planet.{NS}.{pid}",
             "dimension": f"{NS}:{pid}",
@@ -182,7 +174,6 @@ def planet_records():
             "temperature": {"dayTimeTemperature": day, "nightTimeTemperature": night},
             "planet_bar": f"{NS}:textures/planet_bar/{pid}_planet_bar.png",
             "screen_order": 10.0 + order * 2,
-            "travel": {"orbit": {"around": "stellaris:sun", "distance": distance}},
         })
         if pid in NO_ORBIT:
             continue
@@ -197,7 +188,6 @@ def planet_records():
             "temperature": {"dayTimeTemperature": temperature, "nightTimeTemperature": temperature},
             "planet_bar": "stellaris:textures/planet_bar/orbit_planet_bar.png",
             "screen_order": 11.0 + order * 2,
-            "travel": {"orbit": {"around": f"{NS}:{pid}", "distance": 1}},
         })
 
 

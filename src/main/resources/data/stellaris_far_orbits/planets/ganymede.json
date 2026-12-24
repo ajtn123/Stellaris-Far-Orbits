@@ -8,11 +8,5 @@
     "nightTimeTemperature": -203
   },
   "planet_bar": "stellaris_far_orbits:textures/planet_bar/ganymede_planet_bar.png",
-  "screen_order": 12.0,
-  "travel": {
-    "orbit": {
-      "around": "stellaris:sun",
-      "distance": 523
-    }
-  }
+  "screen_order": 12.0
 }
