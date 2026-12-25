@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-3.0-only
-package io.github.ajtn123.farorbits;
+package cc.aoii.farorbits;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;

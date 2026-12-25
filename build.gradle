@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version "${moddev_version}"
 }
 
-group = 'io.github.ajtn123'
+group = 'cc.aoii'
 version = mod_version
 base.archivesName = 'stellaris-far-orbits'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)

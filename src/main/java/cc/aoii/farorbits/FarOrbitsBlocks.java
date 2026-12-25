@@ -6,7 +6,7 @@
 // code), which the Saturn Ring's terrain uses; like Ad Astra's, it copies vanilla stone. Glacio's, Venus's and
 // Mercury's blocks follow Ad Astra 1.15.21's ModBlocks (MIT code, Terrarium License v1): their map colours, the ores'
 // experience, and Venus Sand falling. Lunar cheese follows the food, block and ore properties in ModItems and ModBlocks.
-package io.github.ajtn123.farorbits;
+package cc.aoii.farorbits;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
