@@ -10,12 +10,10 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 repositories {
     maven {
-        name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
     }
     maven {
-        name = 'Architectury'
         url = 'https://maven.architectury.dev/'
         content { includeGroup 'dev.architectury' }
     }
@@ -35,8 +33,9 @@ configurations {
 }
 
 dependencies {
-    gameTestCompileOnly "maven.modrinth:stellaris:${stellaris_version}"
-    localRuntime "maven.modrinth:stellaris:${stellaris_version}"
+    def stellaris = "maven.modrinth:stellaris:${stellaris_version}"
+    gameTestCompileOnly stellaris
+    localRuntime stellaris
     localRuntime "dev.architectury:architectury-neoforge:${architectury_version}"
     localRuntime "maven.modrinth:exoconfig:${exoconfig_version}"
     localRuntime "maven.modrinth:potentials:${potentials_version}"
@@ -47,7 +46,17 @@ neoForge {
     version = neo_version
     addModdingDependenciesTo(sourceSets.gameTest)
 
+    mods {
+        stellaris_far_orbits {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gameTest
+        }
+    }
+
     runs {
+        configureEach {
+            gameDirectory = file("run/${name}")
+        }
         client {
             client()
         }
@@ -63,40 +72,22 @@ neoForge {
             type = 'gameTestServer'
             programArguments.addAll '--tests', 'stellaris_far_orbits:*', '--report', 'gametest-report.xml'
         }
-        configureEach {
-            gameDirectory = project.file("run/${name}")
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'stellaris_far_orbits'
-            logLevel = org.slf4j.event.Level.INFO
-        }
-    }
-
-    mods {
-        stellaris_far_orbits {
-            sourceSet(sourceSets.main)
-            sourceSet(sourceSets.gameTest)
-        }
     }
 }
 
+tasks.named('downloadAssets') {
+    // ModDevGradle defaults this tool to Java 21. Use the project's JDK.
+    javaExecutable = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.toString() }
+}
+
 tasks.named('processResources', ProcessResources) {
-    def metadata = [
-        minecraft_version: minecraft_version,
-        neo_version: neo_version,
-        mod_version: mod_version,
-        stellaris_version_range: stellaris_version_range,
-    ]
-    inputs.properties(metadata)
-    filesMatching('META-INF/neoforge.mods.toml') {
-        expand(metadata)
-    }
+    def metadata = ['minecraft_version', 'neo_version', 'mod_version', 'stellaris_version_range'].collectEntries { [it, project.property(it)] }
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') { expand metadata }
 }
 
 tasks.named('jar', Jar) {
     from('LICENSE')
-    from('LICENSES') {
-        into 'META-INF/LICENSES'
-    }
-    from('NOTICE.md') {
-        into 'META-INF'
-    }
+    from('NOTICE.md') { into 'META-INF' }
+    from('LICENSES') { into 'META-INF/LICENSES' }
 }
