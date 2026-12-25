@@ -1,6 +1,6 @@
 # Notices
 
-Stellaris: Far Orbits' own work is licensed under the GNU Lesser General Public License 3.0 (`LICENSE`, which supplements `LICENSES/GPL-3.0.txt`). It may also contain files from other projects under other licenses that allow redistribution. Those files keep their licenses and are listed below, and their license texts are in `LICENSES/`. Each source file states its license. The jar carries `LICENSE`, `LICENSES/` and this file.
+Stellaris: Far Orbits' own work is by GTOCEuM and licensed under LGPL-3.0 (`LICENSE`, in JARs `LICENSES/LGPL-3.0.txt`), which adds permissions to [GPL-3.0](LICENSES/GPL-3.0.txt). It also contains files from other projects under other licenses that allow redistribution. Those files keep their licenses and are listed below, and their license texts are in `LICENSES/`. Each source file states its license. The source of a JAR is the commit it was built from in the [repository](https://github.com/ajtn123/Stellaris-Far-Orbits).
 
 ## Far Orbits artwork
 

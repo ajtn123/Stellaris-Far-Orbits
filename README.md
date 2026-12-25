@@ -13,7 +13,7 @@ See the [Stellaris and Far Orbits guide](https://github.com/ajtn123/GTOCEuM/blob
 * Stellaris: Far Orbits by GTOCEuM contributors
   - [![License](https://img.shields.io/badge/License-LGPLv3-blue.svg?style=flat-square)](LICENSE)
 * [GTOCore](https://github.com/GregTech-Odyssey/GTOCore) terrain and world generation by GregTech Odyssey
-  - [![License](https://img.shields.io/badge/License-LGPLv3-blue.svg?style=flat-square)](LICENSES/LGPL-3.0.txt)
+  - [![License](https://img.shields.io/badge/License-LGPLv3-blue.svg?style=flat-square)](LICENSE)
 * [GTOCore-Main](https://github.com/GregTech-Odyssey/GTOCore-Main) Saturn Ring and Solar Surface data by GregTech Odyssey
   - [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt) and [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt)
 * [Ad Astra](https://github.com/terrarium-earth/Ad-Astra) terrain data by Terrarium

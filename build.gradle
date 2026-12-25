@@ -87,7 +87,9 @@ tasks.named('processResources', ProcessResources) {
 }
 
 tasks.named('jar', Jar) {
-    from('LICENSE')
     from('NOTICE.md') { into 'META-INF' }
-    from('LICENSES') { into 'META-INF/LICENSES' }
+    into('META-INF/LICENSES') {
+        from('LICENSES')
+        from('LICENSE') { rename { 'LGPL-3.0.txt' } }
+    }
 }
