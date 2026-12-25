@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: MIT
-"""Tint Stellaris's block textures (MIT, Copyright (c) 2026 st0x0ef) into Far Orbits' planet blocks.
+"""Build Far Orbits' blocks, item, sky bodies and altitude bars.
 
 Usage: python scripts/make_textures.py <stellaris jar>
 
-Needs Pillow. Each texture is a Stellaris texture reduced to its luminance and recoloured around a planet colour.
+Needs Pillow and Node.js 22.2+. Terrain is recoloured from Stellaris (MIT, Copyright (c) 2026 st0x0ef).
 Ores are a planet's stone with the specks of Stellaris's moon iron ore, recoloured for each mineral.
-Bodies in the sky are Stellaris's Earth or Mars recoloured, or, for the gas giants, bands drawn here on Mars's
-shading. Planet bars are Stellaris's Moon bar with its ground recoloured.
+The independent draw_skies.mjs generator draws the sky bodies and altitude bars from original pixel grids.
 """
 import io
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -26,44 +26,6 @@ LOG = BASE + "lunar_forest/lunar_log.png"
 LOG_TOP = BASE + "lunar_forest/lunar_log_top.png"
 LEAVES = BASE + "lunar_forest/lunar_leaves.png"
 ORE = BASE + "moon_stone_iron_ore.png"
-EARTH = "assets/stellaris/textures/environment/celestial/earth.png"
-MARS = "assets/stellaris/textures/environment/celestial/mars.png"
-MOON_BAR = "assets/stellaris/textures/planet_bar/moon_planet_bar.png"
-ORBIT_BAR = "assets/stellaris/textures/planet_bar/orbit_planet_bar.png"
-
-# body: (source, colour, band colour for gas giants)
-CELESTIAL = {
-    "ceres": (MARS, (0x80, 0x7C, 0x78), None),
-    "ganymede": (MARS, (0x9C, 0x90, 0x80), None),
-    "io": (MARS, (0xD8, 0xC0, 0x50), None),
-    "enceladus": (MARS, (0xE8, 0xF0, 0xF8), None),
-    "titan": (MARS, (0xD0, 0x98, 0x48), None),
-    "pluto": (MARS, (0xD0, 0xB0, 0x98), None),
-    "charon": (MARS, (0x98, 0x90, 0x8C), None),
-    "barnarda_c": (EARTH, (0x9A, 0x50, 0xC8), None),
-    "glacio": (EARTH, (0xC8, 0xDC, 0xF0), None),
-    "venus": (MARS, (0xE0, 0xC0, 0x80), None),
-    "mercury": (MARS, (0x8C, 0x80, 0x88), None),
-    "solar_surface": (MARS, (0xFF, 0xB0, 0x30), None),
-    "jupiter": (MARS, (0xD8, 0xB8, 0x90), (0xA0, 0x68, 0x40)),
-    "saturn": (MARS, (0xE8, 0xD4, 0xA0), (0xC0, 0xA0, 0x68)),
-}
-
-# Planet bar ground colours. Orbits use Stellaris's own orbit bar.
-BARS = {
-    "ceres": (0x8A, 0x82, 0x78),
-    "ganymede": (0x9C, 0x8F, 0x7E),
-    "io": (0xB8, 0xA0, 0x40),
-    "enceladus": (0xC8, 0xD4, 0xDC),
-    "titan": (0xB0, 0x80, 0x40),
-    "pluto": (0xC4, 0xA0, 0x88),
-    "barnarda_c": (0x7A, 0x40, 0xA0),
-    "saturn_ring": (0xD2, 0xC4, 0xA4),
-    "solar_surface": (0xF0, 0x80, 0x20),
-    "glacio": (0xC8, 0xDC, 0xF0),
-    "venus": (0xD0, 0x98, 0x5C),
-    "mercury": (0x7A, 0x62, 0x78),
-}
 
 # texture: (source, colour)
 TEXTURES = {
@@ -142,20 +104,6 @@ def ore(stone, source, plain, colour):
     return stone
 
 
-def bands(image, colour, band):
-    """Horizontal bands of two colours, shaded like the source."""
-    image = tint(image, colour)
-    pixels = image.load()
-    width, height = image.size
-    for y in range(height):
-        if (y * 5 // height) % 2:
-            for x in range(width):
-                r, g, b, a = pixels[x, y]
-                factor = (0.299 * r + 0.587 * g + 0.114 * b) / (0.299 * colour[0] + 0.587 * colour[1] + 0.114 * colour[2])
-                pixels[x, y] = tuple(max(0, min(255, round(c * factor))) for c in band) + (a,)
-    return image
-
-
 def cheese_textures(plain, specks):
     ore(plain.convert("RGBA"), specks, plain, (255, 191, 59)).save(OUT / "moon_cheese_ore.png", optimize=True)
     block = Image.new("RGB", (16, 16), "#edb545")
@@ -199,25 +147,8 @@ def main():
         for name, (stone, colour) in ORES.items():
             ore(made[stone], specks, plain, colour).save(OUT / f"{name}.png", optimize=True)
         cheese_textures(plain, specks)
-        celestial = ASSETS / "environment" / "celestial"
-        celestial.mkdir(parents=True, exist_ok=True)
-        for name, (source, colour, band) in CELESTIAL.items():
-            image = Image.open(io.BytesIO(jar.read(source)))
-            (bands(image, colour, band) if band else tint(image, colour)).save(celestial / f"{name}.png", optimize=True)
-        bars = ASSETS / "planet_bar"
-        bars.mkdir(parents=True, exist_ok=True)
-        moon_bar = Image.open(io.BytesIO(jar.read(MOON_BAR)))
-        orbit_bar = Image.open(io.BytesIO(jar.read(ORBIT_BAR)))
-        for name, colour in BARS.items():
-            # The pixels where the Moon's bar differs from the orbit's are its ground: recolour only those.
-            bar = moon_bar.convert("RGBA").copy()
-            ground = tint(moon_bar, colour)
-            for y in range(bar.height):
-                for x in range(bar.width):
-                    if sum(abs(a - b) for a, b in zip(bar.getpixel((x, y))[:3], orbit_bar.convert("RGBA").getpixel((x, y))[:3])) > 40:
-                        bar.putpixel((x, y), ground.getpixel((x, y)))
-            bar.save(bars / f"{name}_planet_bar.png", optimize=True)
-    print(f"Wrote {len(TEXTURES) + len(ORES) + 2} block, one item, {len(CELESTIAL)} sky and {len(BARS)} planet bar textures")
+    print(f"Wrote {len(TEXTURES) + len(ORES) + 2} block textures and one item texture", flush=True)
+    subprocess.run(["node", Path(__file__).resolve().with_name("draw_skies.mjs")], check=True)
 
 
 if __name__ == "__main__":

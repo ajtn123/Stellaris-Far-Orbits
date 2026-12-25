@@ -2,6 +2,12 @@
 
 Stellaris: Far Orbits' own work is licensed under the GNU Lesser General Public License 3.0 (`LICENSE`, which supplements `LICENSES/GPL-3.0.txt`). It may also contain files from other projects under other licenses that allow redistribution. Those files keep their licenses and are listed below, and their license texts are in `LICENSES/`. Each source file states its license. The jar carries `LICENSE`, `LICENSES/` and this file.
 
+## Far Orbits artwork
+
+The 14 sky bodies in `assets/stellaris_far_orbits/textures/environment/celestial/` and the 12 surface altitude bars in `assets/stellaris_far_orbits/textures/planet_bar/` are original pixel art under the GNU Lesser General Public License 3.0. Their colour charts and drawing code are in [draw_skies.mjs](scripts/draw_skies.mjs). The generator takes no source images. Stellaris supplies the moving rocket and the shared orbit bar at runtime.
+
+Run `node scripts/draw_skies.mjs` with Node.js 22.2 or newer to regenerate this artwork. Add `--check` to verify the PNGs and all references from the sky and planet records without writing files.
+
 ## GregTech Odyssey's GTOCore
 
 Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
@@ -40,5 +46,5 @@ Adapted from it, under the MIT License, with the changes listed in `scripts/port
 
 Copyright (c) 2026 st0x0ef. Licensed under the MIT License (`LICENSES/MIT-Stellaris.txt`). Source: <https://github.com/st0x0ef/stellaris-2.0>.
 
-- Except for the original cheese block, the block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`; the ores take the specks of Stellaris's moon iron ore. The sky textures under `textures/environment/celestial/` are Stellaris's Earth and Mars recoloured, with bands drawn on them for Jupiter and Saturn, and the planet bars under `textures/planet_bar/` are Stellaris's Moon bar with its ground recoloured. They remain under the MIT License.
+- Except for the original cheese block, the block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`. The ores use the specks of Stellaris's moon iron ore. These adapted block textures remain under the MIT License.
 - The Sky Aesthetics configs under `assets/stellaris_far_orbits/sky_aesthetics/` follow the layout of Stellaris's own configs.
