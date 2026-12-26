@@ -37,14 +37,13 @@ Ad Astra by Terrarium. Source: <https://github.com/terrarium-earth/Ad-Astra>, ve
 
 Adapted from it, under the MIT License, with the changes listed in `scripts/port_ad_astra_worlds.py`:
 
-- Glacio's, Venus's and Mercury's dimensions, dimension types, biomes, noise settings, density functions, ore features and stone replaceable tags, under `data/stellaris_far_orbits/`;
-- the blocks those use and their properties (`FarOrbitsBlocks`): map colours, ore experience and falling sand;
-- the lunar cheese food and block properties, ore drops and storage recipes, adapted to the current item and loot formats. The cheese and cheese block textures are original, and the ore uses Stellaris moon stone and recoloured mineral flecks.
+- Glacio's, Venus's and Mercury's dimensions, dimension types, biomes, noise settings and density functions under `data/stellaris_far_orbits/`, with ore features omitted.
+- The map colours and falling sand behaviour of those terrain blocks in `FarOrbitsBlocks`.
 - Glacio's gravity, oxygen and temperature in its planet record.
 
 ## Stellaris
 
 Copyright (c) 2026 st0x0ef. Licensed under the MIT License (`LICENSES/MIT-Stellaris.txt`). Source: <https://github.com/st0x0ef/stellaris-2.0>.
 
-- Except for the original cheese block, the block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`. The ores use the specks of Stellaris's moon iron ore. These adapted block textures remain under the MIT License.
+- The block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`. These adapted block textures remain under the MIT License.
 - The Sky Aesthetics configs under `assets/stellaris_far_orbits/sky_aesthetics/` follow the layout of Stellaris's own configs.

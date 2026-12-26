@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "stellaris_far_orbits:block/mercury_iron_ore"
-  }
-}

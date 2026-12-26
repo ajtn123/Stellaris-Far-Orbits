@@ -74,88 +74,13 @@ BLOCKS = {
     "sky_stone": ("Sky Stone", "天穹石", "stone"),
     "glacio_stone": ("Glacio Stone", "霜原星岩石", "stone"),
     "permafrost": ("Permafrost", "永冻土", "stone"),
-    "glacio_coal_ore": ("Glacio Coal Ore", "霜原星煤矿石", "ore"),
-    "glacio_copper_ore": ("Glacio Copper Ore", "霜原星铜矿石", "ore"),
-    "glacio_iron_ore": ("Glacio Iron Ore", "霜原星铁矿石", "ore"),
-    "glacio_lapis_ore": ("Glacio Lapis Lazuli Ore", "霜原星青金石矿石", "ore"),
     "venus_stone": ("Venus Stone", "金星岩石", "stone"),
     "venus_sand": ("Venus Sand", "金星沙子", "surface"),
     "venus_sandstone": ("Venus Sandstone", "金星砂岩", "stone"),
-    "venus_coal_ore": ("Venus Coal Ore", "金星煤矿石", "ore"),
-    "venus_gold_ore": ("Venus Gold Ore", "金星金矿石", "ore"),
-    "venus_diamond_ore": ("Venus Diamond Ore", "金星钻石矿石", "ore"),
     "mercury_stone": ("Mercury Stone", "水星岩石", "stone"),
-    "moon_cheese_ore": ("Moon Cheese Ore", "月球奶酪矿石", "ore"),
-    "cheese_block": ("Cheese Block", "奶酪块", "cheese"),
-    "mercury_iron_ore": ("Mercury Iron Ore", "水星铁矿石", "ore"),
 }
 
-# Ores drop what vanilla's do. mineral: (drop, drop count or None, tool tier tag, smelting result, experience)
-MINERALS = {
-    "coal": ("minecraft:coal", None, None, "minecraft:coal", 0.1),
-    "copper": ("minecraft:raw_copper", (2.0, 5.0), "needs_stone_tool", "minecraft:copper_ingot", 0.7),
-    "iron": ("minecraft:raw_iron", None, "needs_stone_tool", "minecraft:iron_ingot", 0.7),
-    "lapis": ("minecraft:lapis_lazuli", (4.0, 9.0), "needs_stone_tool", "minecraft:lapis_lazuli", 0.2),
-    "gold": ("minecraft:raw_gold", None, "needs_iron_tool", "minecraft:gold_ingot", 1.0),
-    "cheese": (f"{NS}:cheese", None, None, None, 0),
-    "diamond": ("minecraft:diamond", None, "needs_iron_tool", "minecraft:diamond", 1.0),
-}
-
-MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe", "ore": "pickaxe", "cheese": "axe"}
-
-
-def mineral(bid):
-    return bid.rsplit("_", 2)[-2]
-
-
-def ore_loot(bid):
-    drop, count, *_ = MINERALS[mineral(bid)]
-    functions = []
-    if count:
-        functions.append({"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": count[0], "max": count[1]}, "add": False})
-    functions.append({"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"})
-    functions.append({"function": "minecraft:explosion_decay"})
-    silk_touch = {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [
-        {"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}
-    return {"type": "minecraft:alternatives", "children": [
-        {"type": "minecraft:item", "name": f"{NS}:{bid}", "conditions": [silk_touch]},
-        {"type": "minecraft:item", "name": drop, "functions": functions},
-    ]}
-
-
-def ores():
-    """Smelting recipes and the vanilla and common ore tags."""
-    tags = {}
-    for bid, (_, _, kind) in BLOCKS.items():
-        if kind != "ore":
-            continue
-        name = mineral(bid)
-        _, _, tier, result, experience = MINERALS[name]
-        if not result:
-            for tag in (f"c:ores/{name}", "c:ores"):
-                tags.setdefault(tag, []).append(f"{NS}:{bid}")
-            continue
-        group = result.split(":", 1)[1]
-        for recipe, time in (("smelting", 200), ("blasting", 100)):
-            write(f"data/{NS}/recipe/{group}_from_{recipe}_{bid}.json", {
-                "type": f"minecraft:{recipe}",
-                "category": "misc",
-                "cookingtime": time,
-                "experience": experience,
-                "group": group,
-                "ingredient": f"{NS}:{bid}",
-                "result": {"id": result},
-            })
-        vanilla = "lapis" if name == "lapis" else name
-        for tag in (f"minecraft:{vanilla}_ores", f"c:ores/{name}", "c:ores"):
-            tags.setdefault(tag, []).append(f"{NS}:{bid}")
-        if tier:
-            tags.setdefault(f"minecraft:{tier}", []).append(f"{NS}:{bid}")
-    for tag, values in tags.items():
-        namespace, path = tag.split(":")
-        write(f"data/{namespace}/tags/block/{path}.json", {"replace": False, "values": values})
-        if not path.startswith("needs_"):
-            write(f"data/{namespace}/tags/item/{path}.json", {"replace": False, "values": values})
+MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe"}
 
 
 def write(path, data):
@@ -270,32 +195,13 @@ def block_assets():
             "pools": [{
                 "rolls": 1.0,
                 "bonus_rolls": 0.0,
-                **({"entries": [ore_loot(bid)]} if kind == "ore" else {
-                    "entries": [{"type": "minecraft:item", "name": f"{NS}:{bid}"}],
-                    "conditions": [{"condition": "minecraft:survives_explosion"}],
-                }),
+                "entries": [{"type": "minecraft:item", "name": f"{NS}:{bid}"}],
+                "conditions": [{"condition": "minecraft:survives_explosion"}],
             }],
         })
         tags.setdefault(MINEABLE[kind], []).append(f"{NS}:{bid}")
     for tool, values in tags.items():
         write(f"data/minecraft/tags/block/mineable/{tool}.json", {"replace": False, "values": values})
-
-
-def cheese():
-    item = f"{NS}:cheese"
-    block = f"{NS}:cheese_block"
-    write(f"assets/{NS}/items/cheese.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/cheese"}})
-    write(f"assets/{NS}/models/item/cheese.json", {
-        "parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/cheese"},
-    })
-    write(f"data/{NS}/recipe/cheese_block.json", {
-        "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["###"] * 3,
-        "key": {"#": item}, "result": {"id": block},
-    })
-    write(f"data/{NS}/recipe/cheese_from_block.json", {
-        "type": "minecraft:crafting_shapeless", "category": "misc",
-        "ingredients": [block], "result": {"id": item, "count": 9},
-    })
 
 
 def languages():
@@ -304,8 +210,6 @@ def languages():
     for bid, (en_name, zh_name, _) in BLOCKS.items():
         en[f"block.{NS}.{bid}"] = en_name
         zh[f"block.{NS}.{bid}"] = zh_name
-    en[f"item.{NS}.cheese"] = "Cheese"
-    zh[f"item.{NS}.cheese"] = "奶酪"
     for pid, (en_name, zh_name, *_) in PLANETS.items():
         en[f"planet.{NS}.{pid}"] = en_name
         zh[f"planet.{NS}.{pid}"] = zh_name
@@ -320,8 +224,6 @@ def main():
     planet_records()
     skies()
     block_assets()
-    ores()
-    cheese()
     languages()
     print(f"Wrote resources for {len(PLANETS)} planets and {len(BLOCKS)} blocks")
 

@@ -74,9 +74,6 @@ final class WorldChecks {
             new Destination("venus", FarOrbitsBlocks.VENUS_STONE::get, "venus_wastelands", Shape.PLANET, true, true, false),
             new Destination("mercury", FarOrbitsBlocks.MERCURY_STONE::get, "mercury_deltas", Shape.PLANET, true, true, false));
 
-    /** Destinations with ores of their own, which the sampled columns should cut through. */
-    private static final java.util.Set<String> HAS_ORES = java.util.Set.of("glacio", "venus", "mercury");
-
     private WorldChecks() {}
 
     private static Destination planet(String name, Supplier<Block> stone) {
@@ -182,7 +179,6 @@ final class WorldChecks {
             int highest = level.getMinY();
             boolean stone = false;
             boolean bedrock = false;
-            Map<String, Integer> ores = new TreeMap<>();
             for (int cx = -24; cx <= 24; cx += 12) {
                 for (int cz = -24; cz <= 24; cz += 12) {
                     ChunkAccess chunk = chunk(level, cx, cz);
@@ -204,20 +200,13 @@ final class WorldChecks {
                                 Block block = chunk.getBlockState(new BlockPos(surface.getX(), y, surface.getZ())).getBlock();
                                 stone |= block == stoneBlock;
                                 bedrock |= block == Blocks.BEDROCK;
-                                var blockId = BuiltInRegistries.BLOCK.getKey(block);
-                                if (blockId.getNamespace().equals(FarOrbits.MOD_ID) && blockId.getPath().endsWith("_ore")) {
-                                    ores.merge(blockId.getPath(), 1, Integer::sum);
-                                }
                             }
                         }
                     }
                 }
             }
             report.add(name + ": " + land + " of " + columns + " columns at or above sea level, " + empty + " empty, highest "
-                    + highest + ", tops " + surfaceBlocks + (ores.isEmpty() ? "" : ", ores " + ores));
-            if (HAS_ORES.contains(name) && ores.isEmpty()) {
-                failures.add(name + " has none of its ores in the sampled columns");
-            }
+                    + highest + ", tops " + surfaceBlocks);
             if (!stone) {
                 failures.add(name + " has no " + id(stoneBlock));
             }

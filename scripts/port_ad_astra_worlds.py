@@ -8,7 +8,8 @@ License v1, files under resources/data are MIT; this script reads nothing else. 
 
 Conversions, besides those in port_gto_worlds.py:
 - Namespaces: ad_astra becomes stellaris_far_orbits. Orbits use Stellaris's space noise settings and biome.
-- Left out because they need Ad Astra's items, mobs or art: calorite and ice shard ores, the mobs (spawners and spawn
+- Omit ore placements. GregTech Mineralogy supplies planetary ores when installed.
+- Left out because they need Ad Astra's items, mobs or art: the mobs (spawners and spawn
   costs are emptied), and the structures. Infernal spire columns are a modified copy of vanilla's basalt columns, so vanilla's
   small and large basalt columns take their place.
 - Ad Astra's routers have no slide in initial_density_without_jaggedness, and its depth and factor differ from
@@ -27,22 +28,9 @@ SURFACES = ["glacio", "venus", "mercury"]
 HOT = {"venus", "mercury"}
 DENSITY_FUNCTIONS = ["depth", "factor", "sloped_cheese", "base_3d_noise"]
 
-DROPPED_FEATURES = {"ad_astra:venus_calorite_ore", "ad_astra:glacio_ice_shard_ore"}
 REPLACED_FEATURES = {
     "ad_astra:small_infernal_spire_column": "minecraft:small_basalt_columns",
     "ad_astra:large_infernal_spire_column": "minecraft:large_basalt_columns",
-}
-# Ore features Far Orbits keeps, with their configured features.
-ORES = [
-    "glacio_coal_ore", "glacio_copper_ore", "glacio_iron_ore", "glacio_lapis_ore",
-    "glacio_deepslate_coal_ore", "glacio_deepslate_copper_ore", "glacio_deepslate_iron_ore", "glacio_deepslate_lapis_ore",
-    "venus_coal_ore", "venus_gold_ore", "venus_diamond_ore",
-    "mercury_iron_ore",
-]
-REPLACEABLES = {
-    "glacio_stone_replaceables": ["glacio_stone", "permafrost"],
-    "venus_stone_replaceables": ["venus_stone"],
-    "mercury_stone_replaceables": ["mercury_stone"],
 }
 
 
@@ -83,7 +71,7 @@ def convert_noise_settings(settings):
 def convert_biome(source):
     source = dict(source)
     source["features"] = [
-        [REPLACED_FEATURES.get(f, f) for f in step if f not in DROPPED_FEATURES] for step in source["features"]
+        [REPLACED_FEATURES.get(f, f) for f in step if not f.endswith("_ore")] for step in source["features"]
     ]
     source["spawners"] = {category: [] for category in source["spawners"]}
     source["spawn_costs"] = {}
@@ -137,11 +125,6 @@ def main():
 
     for function in DENSITY_FUNCTIONS:
         gto.write(f"worldgen/density_function/{function}.json", rename(read(f"worldgen/density_function/{function}.json")))
-    for ore in ORES:
-        gto.write(f"worldgen/configured_feature/{ore}.json", rename(read(f"worldgen/configured_feature/{ore}.json")))
-        gto.write(f"worldgen/placed_feature/{ore}.json", rename(read(f"worldgen/placed_feature/{ore}.json")))
-    for tag, blocks in REPLACEABLES.items():
-        gto.write(f"tags/block/{tag}.json", {"values": [f"{NS}:{b}" for b in blocks]})
     print(f"Wrote {len(SURFACES)} destinations and their orbits to {gto.OUT}")
 
 

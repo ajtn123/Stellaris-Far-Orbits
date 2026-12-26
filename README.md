@@ -6,6 +6,9 @@ This is an add-on by [GTOCEuM](https://github.com/ajtn123/GTOCEuM/).
 
 An unofficial [Stellaris](https://github.com/st0x0ef/stellaris-2.0) add-on for Minecraft 26.1.2 on NeoForge. Explore twelve destinations, from the lava seas of Io to the forests of Barnarda C, and build stations in orbit. Only Glacio and Barnarda C have breathable air.
 
+Far Orbits works with Stellaris alone. It supplies the terrain, skies and 22 terrain and vegetation blocks.
+[GregTech Mineralogy](https://github.com/ajtn123/GregTech-Mineralogy) optionally adds GT8 veins and Moon Cheese.
+
 See the [Stellaris and Far Orbits guide](https://github.com/ajtn123/GTOCEuM/blob/26.1.2/docs/forks/stellaris.md) for travel, world generation and development details.
 
 ## Licensing & Credits

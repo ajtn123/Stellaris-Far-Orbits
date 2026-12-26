@@ -11,17 +11,8 @@
     "stellaris_far_orbits:sky_stone",
     "stellaris_far_orbits:glacio_stone",
     "stellaris_far_orbits:permafrost",
-    "stellaris_far_orbits:glacio_coal_ore",
-    "stellaris_far_orbits:glacio_copper_ore",
-    "stellaris_far_orbits:glacio_iron_ore",
-    "stellaris_far_orbits:glacio_lapis_ore",
     "stellaris_far_orbits:venus_stone",
     "stellaris_far_orbits:venus_sandstone",
-    "stellaris_far_orbits:venus_coal_ore",
-    "stellaris_far_orbits:venus_gold_ore",
-    "stellaris_far_orbits:venus_diamond_ore",
-    "stellaris_far_orbits:mercury_stone",
-    "stellaris_far_orbits:moon_cheese_ore",
-    "stellaris_far_orbits:mercury_iron_ore"
+    "stellaris_far_orbits:mercury_stone"
   ]
 }

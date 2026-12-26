@@ -11,7 +11,7 @@ displayURL = "https://github.com/ajtn123/Stellaris-Far-Orbits"
 authors = "ajtn123"
 credits = "Destinations adapted from GregTech Odyssey's GTOCore (LGPL-3.0). Block textures derived from Stellaris by st0x0ef (MIT)."
 description = '''
-An unofficial add-on that adds more destinations to Stellaris: Ceres, Ganymede, Io, Enceladus, Titan, Pluto and Barnarda C, each with an orbit.
+Twelve destinations for Stellaris, with terrain, skies and orbits. GregTech Mineralogy optionally supplies ores and lunar cheese.
 '''
 
 [[dependencies.stellaris_far_orbits]]
