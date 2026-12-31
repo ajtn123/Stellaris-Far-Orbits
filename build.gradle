@@ -93,3 +93,5 @@ tasks.named('jar', Jar) {
         from('LICENSE') { rename { 'LGPL-3.0.txt' } }
     }
 }
+
+apply from: 'gradle/localization.gradle'

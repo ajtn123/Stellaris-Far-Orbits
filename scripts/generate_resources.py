@@ -54,7 +54,7 @@ SKY_OBJECTS = {
 }
 ORBIT_TEMPERATURE = {"solar_surface": 400}
 
-# id: (English name, Chinese name from GTOCore's GTOBlocks, kind)
+# id: (English name, Chinese name from GTOCore's GTOBlocks, kind). src/localization/ names the others.
 BLOCKS = {
     "ceres_stone": ("Ceres Stone", "谷神星岩石", "stone"),
     "ceres_grunt": ("Ceres Regolith", "谷神星表皮", "surface"),
@@ -71,13 +71,13 @@ BLOCKS = {
     "barnarda_c_leaves": ("Barnarda C Leaves", "巴纳德C树叶", "leaves"),
     "saturn_ring_stone": ("Saturn Ring Stone", "土星环岩石", "stone"),
     "saturn_ring_grunt": ("Saturn Ring Regolith", "土星环碎岩", "surface"),
-    "sky_stone": ("Sky Stone", "天穹石", "stone"),
-    "glacio_stone": ("Glacio Stone", "霜原星岩石", "stone"),
-    "permafrost": ("Permafrost", "永冻土", "stone"),
-    "venus_stone": ("Venus Stone", "金星岩石", "stone"),
-    "venus_sand": ("Venus Sand", "金星沙子", "surface"),
-    "venus_sandstone": ("Venus Sandstone", "金星砂岩", "stone"),
-    "mercury_stone": ("Mercury Stone", "水星岩石", "stone"),
+    "sky_stone": (None, None, "stone"),
+    "glacio_stone": (None, None, "stone"),
+    "permafrost": (None, None, "stone"),
+    "venus_stone": (None, None, "stone"),
+    "venus_sand": (None, None, "surface"),
+    "venus_sandstone": (None, None, "stone"),
+    "mercury_stone": (None, None, "stone"),
 }
 
 MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe"}
@@ -205,11 +205,11 @@ def block_assets():
 
 
 def languages():
-    en = {"itemGroup.stellaris_far_orbits": "Far Orbits"}
-    zh = {"itemGroup.stellaris_far_orbits": "远轨"}
+    en, zh = {}, {}
     for bid, (en_name, zh_name, _) in BLOCKS.items():
-        en[f"block.{NS}.{bid}"] = en_name
-        zh[f"block.{NS}.{bid}"] = zh_name
+        if en_name:
+            en[f"block.{NS}.{bid}"] = en_name
+            zh[f"block.{NS}.{bid}"] = zh_name
     for pid, (en_name, zh_name, *_) in PLANETS.items():
         en[f"planet.{NS}.{pid}"] = en_name
         zh[f"planet.{NS}.{pid}"] = zh_name

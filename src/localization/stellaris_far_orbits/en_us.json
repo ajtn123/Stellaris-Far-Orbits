@@ -1,0 +1,10 @@
+{
+  "block.stellaris_far_orbits.glacio_stone": "Glacio Stone",
+  "block.stellaris_far_orbits.mercury_stone": "Mercury Stone",
+  "block.stellaris_far_orbits.permafrost": "Permafrost",
+  "block.stellaris_far_orbits.sky_stone": "Sky Stone",
+  "block.stellaris_far_orbits.venus_sand": "Venus Sand",
+  "block.stellaris_far_orbits.venus_sandstone": "Venus Sandstone",
+  "block.stellaris_far_orbits.venus_stone": "Venus Stone",
+  "itemGroup.stellaris_far_orbits": "Far Orbits"
+}
