@@ -3,7 +3,7 @@
 
 Usage: python scripts/make_textures.py <stellaris jar>
 
-Needs Pillow and Node.js 22.2+. Terrain is recoloured from Stellaris (MIT, Copyright (c) 2026 st0x0ef).
+Needs Pillow, the project's JDK and Node.js 22.2+. Terrain is recoloured from Stellaris (MIT, Copyright (c) 2026 st0x0ef).
 The independent draw_skies.mjs generator draws the sky bodies and altitude bars from original pixel grids.
 """
 import io
@@ -21,9 +21,6 @@ BASE = "assets/stellaris/textures/block/"
 
 STONE = BASE + "moon_stone.png"
 SAND = BASE + "moon_sand.png"
-LOG = BASE + "lunar_forest/lunar_log.png"
-LOG_TOP = BASE + "lunar_forest/lunar_log_top.png"
-LEAVES = BASE + "lunar_forest/lunar_leaves.png"
 
 # texture: (source, colour)
 TEXTURES = {
@@ -38,9 +35,6 @@ TEXTURES = {
     "titan_grunt": (SAND, (0xB0, 0x80, 0x40)),
     "pluto_stone": (STONE, (0xA8, 0x90, 0x80)),
     "pluto_grunt": (SAND, (0xC4, 0xA0, 0x88)),
-    "barnarda_c_log": (LOG, (0x5A, 0x2A, 0x7A)),
-    "barnarda_c_log_top": (LOG_TOP, (0x6A, 0x3A, 0x8A)),
-    "barnarda_c_leaves": (LEAVES, (0x9A, 0x30, 0xD0)),
     "saturn_ring_stone": (STONE, (0xB4, 0xA8, 0x8C)),
     "saturn_ring_grunt": (SAND, (0xD2, 0xC4, 0xA4)),
     "sky_stone": (STONE, (0x9C, 0xA4, 0xB4)),
@@ -83,6 +77,7 @@ def main():
             image = Image.open(io.BytesIO(jar.read(source)))
             tint(image, colour).save(OUT / f"{name}.png", optimize=True)
     print(f"Wrote {len(TEXTURES)} terrain textures", flush=True)
+    subprocess.run(["java", Path(__file__).resolve().with_name("DrawWood.java"), sys.argv[1], OUT], check=True)
     subprocess.run(["node", Path(__file__).resolve().with_name("draw_skies.mjs")], check=True)
 
 

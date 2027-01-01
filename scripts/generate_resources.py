@@ -31,7 +31,7 @@ PLANETS = {
     "enceladus": ("Enceladus", "土卫二", 0.11, -198, -240, False, 9.54, (0.0, 0.0, 0.0), False),
     "titan": ("Titan", "土卫六", 1.35, -179, -179, False, 9.54, (1.0, 0.60, 0.20), True),
     "pluto": ("Pluto", "冥王星", 0.62, -223, -240, False, 39.5, (0.20, 0.20, 0.20), False),
-    "barnarda_c": ("Barnarda C", "巴纳德C", 8.722, 18, 2, True, 0.3, (0.60, 0.40, 0.0), True),
+    "barnarda_c": ("Barnarda C", "巴纳德C", 8.722, 18, 2, True, 0.3, (0.47, 0.68, 0.94), True),
     "saturn_ring": ("Saturn Ring", "土星环", 0.5, -180, -200, False, 9.54, (0.0, 0.0, 0.0), False),
     # Distance 0: the Sun is underfoot, so no sun is drawn.
     "solar_surface": ("Solar Surface", "太阳表面", 29.4, 5500, 5500, False, 0.0, (0.35, 0.12, 0.02), True),
@@ -69,6 +69,8 @@ BLOCKS = {
     "pluto_grunt": ("Pluto Regolith", "冥王星表皮", "surface"),
     "barnarda_c_log": ("Barnarda C Log", "巴纳德C原木", "log"),
     "barnarda_c_leaves": ("Barnarda C Leaves", "巴纳德C树叶", "leaves"),
+    "barnarda_c_sapling": (None, None, "sapling"),
+    "barnarda_c_planks": (None, None, "planks"),
     "saturn_ring_stone": ("Saturn Ring Stone", "土星环岩石", "stone"),
     "saturn_ring_grunt": ("Saturn Ring Regolith", "土星环碎岩", "surface"),
     "sky_stone": (None, None, "stone"),
@@ -80,7 +82,7 @@ BLOCKS = {
     "mercury_stone": (None, None, "stone"),
 }
 
-MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "leaves": "axe"}
+MINEABLE = {"stone": "pickaxe", "surface": "shovel", "log": "axe", "planks": "axe", "leaves": "hoe"}
 
 
 def write(path, data):
@@ -168,6 +170,44 @@ def skies():
                                                                      [sky_object(pid, 200.0, True)]))
 
 
+def leaf_drops(bid):
+    intact = {"condition": "minecraft:any_of", "terms": [
+        {"condition": "minecraft:match_tool", "predicate": {"items": "#c:tools/shear"}},
+        {"condition": "minecraft:match_tool", "predicate": {"predicates": {
+            "minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}},
+    ]}
+
+    def fortune(*chances):
+        return {"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": chances}
+
+    return [
+        {"rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": f"{NS}:{bid}", "conditions": [intact]},
+            {"type": "minecraft:item", "name": f"{NS}:barnarda_c_sapling", "conditions": [
+                {"condition": "minecraft:survives_explosion"}, fortune(0.05, 0.0625, 1 / 12, 0.1)]},
+        ]}]},
+        {"rolls": 1, "conditions": [{"condition": "minecraft:inverted", "term": intact},
+                                    fortune(0.02, 1 / 45, 0.025, 1 / 30, 0.1)],
+         "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [
+             {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}},
+             {"function": "minecraft:explosion_decay"},
+         ]}]},
+    ]
+
+
+def wood_resources():
+    for registry in ("block", "item"):
+        for tag, part in (("leaves", "leaves"), ("planks", "planks"), ("saplings", "sapling"),
+                          ("logs_that_burn", "log")):
+            write(f"data/minecraft/tags/{registry}/{tag}.json", {"values": [f"{NS}:barnarda_c_{part}"]})
+    write(f"data/{NS}/recipe/barnarda_c_planks.json", {
+        "type": "minecraft:crafting_shapeless", "category": "building", "group": "planks",
+        "ingredients": [f"{NS}:barnarda_c_log"], "result": {"id": f"{NS}:barnarda_c_planks", "count": 4},
+    })
+    write(f"assets/{NS}/textures/block/barnarda_c_leaves.png.mcmeta",
+          {"texture": {"mipmap_strategy": "dark_cutout"}})
+
+
 def block_assets():
     tags = {}
     for bid, (_, _, kind) in BLOCKS.items():
@@ -182,6 +222,13 @@ def block_assets():
                 "axis=z": {"model": model, "x": 90},
                 "axis=x": {"model": model, "x": 90, "y": 90},
             }})
+        elif kind == "sapling":
+            write(f"assets/{NS}/models/block/{bid}.json",
+                  {"parent": "minecraft:block/cross", "textures": {"cross": model}})
+            write(f"assets/{NS}/blockstates/{bid}.json", {"variants": {"": {"model": model}}})
+            write(f"assets/{NS}/models/item/{bid}.json",
+                  {"parent": "minecraft:item/generated", "textures": {"layer0": model}})
+            model = f"{NS}:item/{bid}"
         else:
             write(f"assets/{NS}/models/block/{bid}.json", {
                 "parent": "minecraft:block/cube_all",
@@ -192,14 +239,15 @@ def block_assets():
         write(f"data/{NS}/loot_table/blocks/{bid}.json", {
             "type": "minecraft:block",
             "random_sequence": f"{NS}:blocks/{bid}",
-            "pools": [{
+            "pools": leaf_drops(bid) if kind == "leaves" else [{
                 "rolls": 1.0,
                 "bonus_rolls": 0.0,
                 "entries": [{"type": "minecraft:item", "name": f"{NS}:{bid}"}],
                 "conditions": [{"condition": "minecraft:survives_explosion"}],
             }],
         })
-        tags.setdefault(MINEABLE[kind], []).append(f"{NS}:{bid}")
+        if kind in MINEABLE:
+            tags.setdefault(MINEABLE[kind], []).append(f"{NS}:{bid}")
     for tool, values in tags.items():
         write(f"data/minecraft/tags/block/mineable/{tool}.json", {"replace": False, "values": values})
 
@@ -224,6 +272,7 @@ def main():
     planet_records()
     skies()
     block_assets()
+    wood_resources()
     languages()
     print(f"Wrote resources for {len(PLANETS)} planets and {len(BLOCKS)} blocks")
 

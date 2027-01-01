@@ -20,7 +20,12 @@
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "stellaris_far_orbits:barnarda_c_leaves"
+        "Name": "stellaris_far_orbits:barnarda_c_leaves",
+        "Properties": {
+          "distance": "7",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
       }
     },
     "trunk_placer": {

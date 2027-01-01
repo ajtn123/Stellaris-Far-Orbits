@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "stellaris_far_orbits:block/barnarda_c_sapling"
+  }
+}

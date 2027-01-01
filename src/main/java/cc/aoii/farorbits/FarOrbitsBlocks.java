@@ -9,6 +9,7 @@ package cc.aoii.farorbits;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -17,9 +18,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -28,6 +29,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -63,12 +65,17 @@ public final class FarOrbitsBlocks {
     public static final DeferredBlock<Block> VENUS_SANDSTONE = stone("venus_sandstone", MapColor.TERRACOTTA_ORANGE);
     public static final DeferredBlock<Block> MERCURY_STONE = stone("mercury_stone", MapColor.TERRACOTTA_PURPLE);
 
-    public static final DeferredBlock<RotatedPillarBlock> BARNARDA_C_LOG = block("barnarda_c_log", RotatedPillarBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS)
-                    .strength(100).sound(SoundType.WOOD));
-    // A plain block, as in GTOCore: Barnarda C's leaves do not decay.
-    public static final DeferredBlock<Block> BARNARDA_C_LEAVES = block("barnarda_c_leaves", Block::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(50).sound(SoundType.GRASS).noOcclusion());
+    private static final TreeGrower BARNARDA_C_TREE = new TreeGrower(FarOrbits.id("barnarda_c").toString(),
+            Optional.empty(), Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE,
+                    FarOrbits.id("barnarda_c_biome_tree"))), Optional.empty());
+    public static final DeferredBlock<RotatedPillarBlock> BARNARDA_C_LOG = block("barnarda_c_log", BarnardaWood.Log::new,
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG));
+    public static final DeferredBlock<Block> BARNARDA_C_LEAVES = block("barnarda_c_leaves", BarnardaWood.Leaves::new,
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES));
+    public static final DeferredBlock<SaplingBlock> BARNARDA_C_SAPLING = block("barnarda_c_sapling",
+            p -> new SaplingBlock(BARNARDA_C_TREE, p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING));
+    public static final DeferredBlock<Block> BARNARDA_C_PLANKS = block("barnarda_c_planks", BarnardaWood.Planks::new,
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(MapColor.GLOW_LICHEN));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("stellaris_far_orbits", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.stellaris_far_orbits"))

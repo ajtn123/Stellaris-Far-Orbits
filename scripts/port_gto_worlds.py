@@ -25,7 +25,7 @@ Conversions from Minecraft 1.20.1:
   nether and end routers have.
 - Biome music and mood sounds become audio environment attributes.
 - Trees: dirt_provider and force_dirt give way to below_trunk_provider's default, which places dirt the same way.
-  Leaves lose their leaf properties: Barnarda C's leaves are a plain block, as in GTOCore.
+  Barnarda C uses leaf distance and persistence and a temperate palette.
 """
 import json
 import sys
@@ -223,9 +223,6 @@ def convert_tree(source):
     config = dict(source["config"])
     config.pop("dirt_provider", None)
     config.pop("force_dirt", None)
-    foliage = config["foliage_provider"]
-    if foliage.get("type") == "minecraft:simple_state_provider":
-        foliage["state"].pop("Properties", None)
     source["config"] = config
     return source
 
@@ -255,7 +252,15 @@ def port(data, dimensions):
         if not name.endswith("_orbit"):
             for biome in biomes_of(source):
                 path = biome.split(":", 1)[1]
-                write(f"worldgen/biome/{path}.json", convert_biome(read(f"worldgen/biome/{path}.json")))
+                biome_data = convert_biome(read(f"worldgen/biome/{path}.json"))
+                if path == "barnarda_c_biome":
+                    biome_data["effects"].update(water_color="#3e90b6", grass_color="#79a747", foliage_color="#62913b")
+                    biome_data["attributes"].update({
+                        "minecraft:visual/sky_color": "#79aef0",
+                        "minecraft:visual/fog_color": "#c6ddf9",
+                        "minecraft:visual/water_fog_color": "#124968",
+                    })
+                write(f"worldgen/biome/{path}.json", biome_data)
     return read
 
 

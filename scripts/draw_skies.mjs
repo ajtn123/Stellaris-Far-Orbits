@@ -203,8 +203,8 @@ body('charon', '3c2b3d 642e35 8c4736 ab6846 72616a 917e7e b19c90 d5c3b0 f5e1c3',
     '6666655445556665',
 ])
 
-// Barnarda C. Two violet forest continents and islands in a teal sea.
-body('barnarda_c', '122f57 125270 247c8b 69cabe f9d090 753679 a74897 d474ae e5c5d7 fdf2e5', 0x1b103e, [
+// Barnarda C. Two forested continents and islands in a teal sea.
+body('barnarda_c', '122f57 125270 247c8b 69cabe f9d090 28593d 508c46 96bb58 d6e9d6 fdf9ef', 0x10253e, [
     '3334343322888999',
     '3456443211228889',
     '4566643201011288',
@@ -557,8 +557,8 @@ altitude('pluto', 'charon', '13102b 364777 d99279', '2e2236 4d2f40 824743 b06b52
     '100011110001',
 ])
 
-// Barnarda C. Jewel-coloured trees silhouetted against the sunset.
-altitude('barnarda_c', null, '140e2d 70456f f9ac6a', '201638 401d55 663084 a535a0 ec65b7 f595a4 1b727b 63d7c4', [
+// Barnarda C. Green forest silhouetted against the sunset.
+altitude('barnarda_c', null, '0b1d3b 4c83b0 f9c481', '1a2f28 2a4732 456635 658b39 9bc451 d8d678 1b727b 63d7c4', [
     '..55........',
     '.5454.......',
     '443444.....4',

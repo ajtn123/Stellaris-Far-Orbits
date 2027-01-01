@@ -17,7 +17,7 @@ Licensed under the GNU Lesser General Public License 3.0. Source: <https://githu
 Adapted from it, with the changes listed in `scripts/port_gto_worlds.py` and in each Java file:
 
 - the dimensions, dimension types, biomes, noise settings and Barnarda C's tree feature under `data/stellaris_far_orbits/`, converted by `scripts/port_gto_worlds.py`;
-- the set of planet blocks, their Chinese names and the properties of Barnarda C's log and leaves (`FarOrbitsBlocks`).
+- the original set of planet blocks and their Chinese names (`FarOrbitsBlocks`). Barnarda C wood and foliage now use oak-like block behaviour. Far Orbits adds planks, saplings and their drops.
 - Barnarda C's gravity, temperature and oxygen, the other destinations' oxygen, and the orbits' gravity in the planet records, from GTOCore's `data/ad_astra/planets` (`scripts/generate_resources.py`).
 
 ## GregTech Odyssey's GTOCore-Main
@@ -45,5 +45,5 @@ Adapted from it, under the MIT License, with the changes listed in `scripts/port
 
 Copyright (c) 2026 st0x0ef. Licensed under the MIT License (`LICENSES/MIT-Stellaris.txt`). Source: <https://github.com/st0x0ef/stellaris-2.0>.
 
-- The block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py`. These adapted block textures remain under the MIT License.
+- The block textures under `assets/stellaris_far_orbits/textures/block/` are Stellaris textures recoloured by `scripts/make_textures.py` and `scripts/DrawWood.java`. The latter maps the lunar forest palette to separate colours for bark, wood and leaves. These adapted block textures remain under the MIT License.
 - The Sky Aesthetics configs under `assets/stellaris_far_orbits/sky_aesthetics/` follow the layout of Stellaris's own configs.
