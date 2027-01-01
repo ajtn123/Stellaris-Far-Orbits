@@ -6,12 +6,25 @@ This is an add-on by [GTOCEuM](https://github.com/ajtn123/GTOCEuM/).
 
 An unofficial [Stellaris](https://github.com/st0x0ef/stellaris-2.0) add-on for Minecraft 26.1.2 on NeoForge. Explore twelve destinations, from the lava seas of Io to the forests of Barnarda C, and build stations in orbit. Only Glacio and Barnarda C have breathable air.
 
-Far Orbits works with Stellaris alone. It supplies the terrain, skies and 24 blocks.
+Install Stellaris 2.0.12+, Terralith 2.6.2+ and Lithostitched 1.8.1+ on the client and server.
+Far Orbits supplies the terrain, skies and 24 blocks. You can play it without GTOCEuM Core.
+
+Barnarda C has five Terralith habitats and three Minecraft coastal and ocean biomes.
+Its trees replace standing oaks and large oaks only in the local Yosemite Lowlands.
+The planet has no generated structures. Its sea level is 63.
 Barnarda C trees have brown bark, pale green heartwood and green leaves. One log crafts into four
 planks. Leaves can be sheared, decay away from logs and drop saplings for replanting.
 [GregTech Mineralogy](https://github.com/ajtn123/GregTech-Mineralogy) optionally adds GT8 veins and Moon Cheese.
 
 See the [Stellaris and Far Orbits guide](https://github.com/ajtn123/GTOCEuM/blob/26.1.2/docs/forks/stellaris.md) for travel, world generation and development details.
+
+## Barnarda C terrain
+
+[barnarda_c.py](scripts/barnarda_c.py) defines the climate bands and surface materials.
+[port_gto_worlds.py](scripts/port_gto_worlds.py) writes them to the dimension and noise settings.
+[BarnardaTerrain](src/main/java/cc/aoii/farorbits/BarnardaTerrain.java) reads biome and tree data
+from the installed mods at startup. The local copies use the `stellaris_far_orbits:barnarda_c/`
+prefix and leave the Overworld's trees alone. Run `./gradlew runGameTestServer` to check them.
 
 ## Licensing & Credits
 

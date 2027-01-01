@@ -1,5 +1,12 @@
 {
-  "biome.stellaris_far_orbits.barnarda_c_biome": "Barnarda C Surface",
+  "biome.stellaris_far_orbits.barnarda_c.beach": "Barnarda C Beach",
+  "biome.stellaris_far_orbits.barnarda_c.blooming_valley": "Barnarda C Blooming Valley",
+  "biome.stellaris_far_orbits.barnarda_c.cloud_forest": "Barnarda C Cloud Forest",
+  "biome.stellaris_far_orbits.barnarda_c.deep_lukewarm_ocean": "Barnarda C Deep Lukewarm Ocean",
+  "biome.stellaris_far_orbits.barnarda_c.lukewarm_ocean": "Barnarda C Lukewarm Ocean",
+  "biome.stellaris_far_orbits.barnarda_c.orchid_swamp": "Barnarda C Orchid Swamp",
+  "biome.stellaris_far_orbits.barnarda_c.warm_river": "Barnarda C Warm River",
+  "biome.stellaris_far_orbits.barnarda_c.yosemite_lowlands": "Barnarda C Yosemite Lowlands",
   "biome.stellaris_far_orbits.ceres_biome": "Ceres Surface",
   "biome.stellaris_far_orbits.enceladus_biome": "Enceladus Surface",
   "biome.stellaris_far_orbits.ganymede_biome": "Ganymede Surface",
@@ -46,5 +53,6 @@
   "dimension.stellaris_far_orbits.titan_orbit": "Titan Orbit",
   "dimension.stellaris_far_orbits.venus": "Venus",
   "dimension.stellaris_far_orbits.venus_orbit": "Venus Orbit",
-  "itemGroup.stellaris_far_orbits": "Far Orbits"
+  "itemGroup.stellaris_far_orbits": "Far Orbits",
+  "pack.stellaris_far_orbits.barnarda_c": "Barnarda C Biomes"
 }

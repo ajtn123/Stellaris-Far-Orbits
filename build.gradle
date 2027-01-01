@@ -40,6 +40,8 @@ dependencies {
     localRuntime "maven.modrinth:exoconfig:${exoconfig_version}"
     localRuntime "maven.modrinth:potentials:${potentials_version}"
     localRuntime "maven.modrinth:sky-aesthetics:${sky_aesthetics_version}"
+    localRuntime "maven.modrinth:terralith:${terralith_version}"
+    localRuntime "maven.modrinth:lithostitched:${lithostitched_version}"
 }
 
 neoForge {

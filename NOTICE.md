@@ -2,6 +2,14 @@
 
 Stellaris: Far Orbits' own work is by GTOCEuM and licensed under LGPL-3.0 (`LICENSE`, in JARs `LICENSES/LGPL-3.0.txt`), which adds permissions to [GPL-3.0](LICENSES/GPL-3.0.txt). It also contains files from other projects under other licenses that allow redistribution. Those files keep their licenses and are listed below, and their license texts are in `LICENSES/`. Each source file states its license. The source of a JAR is the commit it was built from in the [repository](https://github.com/ajtn123/Stellaris-Far-Orbits).
 
+## Barnarda C
+
+The climate and surface generator in `scripts/barnarda_c.py`, `BarnardaTerrain.java` and the
+terrain checks in `BarnardaChecks.java` build on GTOCEuM Core's MIT-licensed work
+(copyright 2026 aoi). See [the MIT license](LICENSES/MIT-GTOCEuM.txt).
+Far Orbits reads Minecraft and Terralith biomes and tree definitions from the installed
+game at runtime. The distribution contains no copies of those definitions.
+
 ## Far Orbits artwork
 
 The 14 sky bodies in `assets/stellaris_far_orbits/textures/environment/celestial/` and the 12 surface altitude bars in `assets/stellaris_far_orbits/textures/planet_bar/` are original pixel art under the GNU Lesser General Public License 3.0. Their colour charts and drawing code are in [draw_skies.mjs](scripts/draw_skies.mjs). The generator takes no source images. Stellaris supplies the moving rocket and the shared orbit bar at runtime.

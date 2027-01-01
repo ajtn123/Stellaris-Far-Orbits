@@ -1,5 +1,12 @@
 {
-  "biome.stellaris_far_orbits.barnarda_c_biome": "巴纳德C地表",
+  "biome.stellaris_far_orbits.barnarda_c.beach": "巴纳德 C 沙滩",
+  "biome.stellaris_far_orbits.barnarda_c.blooming_valley": "巴纳德 C 繁盛峡谷",
+  "biome.stellaris_far_orbits.barnarda_c.cloud_forest": "巴纳德 C 云白森林",
+  "biome.stellaris_far_orbits.barnarda_c.deep_lukewarm_ocean": "巴纳德 C 温水深海",
+  "biome.stellaris_far_orbits.barnarda_c.lukewarm_ocean": "巴纳德 C 温水海洋",
+  "biome.stellaris_far_orbits.barnarda_c.orchid_swamp": "巴纳德 C 兰花沼泽",
+  "biome.stellaris_far_orbits.barnarda_c.warm_river": "巴纳德 C 暖水河",
+  "biome.stellaris_far_orbits.barnarda_c.yosemite_lowlands": "巴纳德 C 约塞米蒂低地",
   "biome.stellaris_far_orbits.ceres_biome": "谷神星地表",
   "biome.stellaris_far_orbits.enceladus_biome": "土卫二地表",
   "biome.stellaris_far_orbits.ganymede_biome": "木卫三地表",
@@ -46,5 +53,6 @@
   "dimension.stellaris_far_orbits.titan_orbit": "土卫六轨道",
   "dimension.stellaris_far_orbits.venus": "金星",
   "dimension.stellaris_far_orbits.venus_orbit": "金星轨道",
-  "itemGroup.stellaris_far_orbits": "远轨"
+  "itemGroup.stellaris_far_orbits": "远轨",
+  "pack.stellaris_far_orbits.barnarda_c": "巴纳德 C 群系"
 }

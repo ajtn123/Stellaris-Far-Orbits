@@ -25,11 +25,14 @@ Conversions from Minecraft 1.20.1:
   nether and end routers have.
 - Biome music and mood sounds become audio environment attributes.
 - Trees: dirt_provider and force_dirt give way to below_trunk_provider's default, which places dirt the same way.
-  Barnarda C uses leaf distance and persistence and a temperate palette.
+  Barnarda C keeps the original sapling tree. Its eight biomes come from the installed
+  Terralith and Minecraft resources at run time.
 """
 import json
 import sys
 from pathlib import Path
+
+import barnarda_c
 
 NS = "stellaris_far_orbits"
 LGPL_SURFACES = ["ceres", "enceladus", "ganymede", "io", "pluto", "titan", "barnarda_c"]
@@ -128,9 +131,16 @@ def convert_dimension(name, source):
             "biome_source": {"type": "minecraft:fixed", "biome": "stellaris:space"},
         }
     else:
-        write(f"worldgen/noise_settings/{name}.json", convert_noise_settings(generator["settings"]))
+        settings = convert_noise_settings(generator["settings"])
+        if name == "barnarda_c":
+            settings["ore_veins_enabled"] = False
+            # Keep the bedrock rule. Replace the old single-biome grass check.
+            settings["surface_rule"]["sequence"][1] = barnarda_c.surface()
+            generator["biome_source"] = barnarda_c.climate()
+        else:
+            generator["biome_source"] = rename(generator["biome_source"])
+        write(f"worldgen/noise_settings/{name}.json", settings)
         generator["settings"] = f"{NS}:{name}"
-        generator["biome_source"] = rename(generator["biome_source"])
     return {"type": f"{NS}:{name}", "generator": generator}
 
 
@@ -249,17 +259,10 @@ def port(data, dimensions):
         source = read(f"dimension/{name}.json")
         write(f"dimension/{name}.json", convert_dimension(name, source))
         write(f"dimension_type/{name}.json", convert_dimension_type(read(f"dimension_type/{name}.json")))
-        if not name.endswith("_orbit"):
+        if name != "barnarda_c" and not name.endswith("_orbit"):
             for biome in biomes_of(source):
                 path = biome.split(":", 1)[1]
                 biome_data = convert_biome(read(f"worldgen/biome/{path}.json"))
-                if path == "barnarda_c_biome":
-                    biome_data["effects"].update(water_color="#3e90b6", grass_color="#79a747", foliage_color="#62913b")
-                    biome_data["attributes"].update({
-                        "minecraft:visual/sky_color": "#79aef0",
-                        "minecraft:visual/fog_color": "#c6ddf9",
-                        "minecraft:visual/water_fog_color": "#124968",
-                    })
                 write(f"worldgen/biome/{path}.json", biome_data)
     return read
 
@@ -270,7 +273,6 @@ def main():
     read = port(data_dir(sys.argv[1]), LGPL_DIMENSIONS)
     for tree in TREES:
         write(f"worldgen/configured_feature/{tree}.json", convert_tree(read(f"worldgen/configured_feature/{tree}.json")))
-        write(f"worldgen/placed_feature/{tree}.json", rename(read(f"worldgen/placed_feature/{tree}.json")))
     read = port(data_dir(sys.argv[2]), MAIN_DIMENSIONS)
     for noise in MAIN_NOISES:
         write(f"worldgen/noise/{noise}.json", read(f"worldgen/noise/{noise}.json"))
