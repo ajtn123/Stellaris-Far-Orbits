@@ -15,7 +15,7 @@ public final class FarOrbits {
         FarOrbitsBlocks.BLOCKS.register(modBus);
         FarOrbitsBlocks.ITEMS.register(modBus);
         FarOrbitsBlocks.TABS.register(modBus);
-        modBus.addListener(BarnardaTerrain::add);
+        modBus.addListener(ViridiaTerrain::add);
     }
 
     public static Identifier id(String path) {

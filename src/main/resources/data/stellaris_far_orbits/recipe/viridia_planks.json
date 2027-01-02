@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "stellaris_far_orbits:viridia_log"
+  ],
+  "result": {
+    "id": "stellaris_far_orbits:viridia_planks",
+    "count": 4
+  }
+}

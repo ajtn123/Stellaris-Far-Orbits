@@ -5,15 +5,16 @@ Usage: python scripts/generate_resources.py
 
 Planet records use Stellaris 2.0.12's format. Gravity is in m/s^2 and temperatures in degrees Celsius.
 
-Real bodies use published surface gravity and day and night temperatures. The fictional Barnarda C and Glacio keep
-GTO's and Ad Astra's values: GTO's planet records in GTOCore 3121e23 (LGPL-3.0, data/ad_astra/planets) and Ad Astra
-1.15.21's (MIT data). Those give one temperature per planet, and Stellaris moves linearly between night and day, so
-that value is the midpoint, the average over a day, spread like an Earth-like world with an atmosphere. Oxygen
-follows GTO: only Barnarda C and Glacio have breathable air. GTO has no record for the Saturn Ring and the Solar Surface in a license Far
-Orbits can use, so their values are chosen for gameplay: the Saturn Ring takes Stellaris's orbit gravity and the ring
-particles' temperatures, and the Solar Surface, whose real gravity (274 m/s^2) would be unplayable, gets three times
-Earth's. Orbits have no gravity, as in GTO, no oxygen, -270 degrees (400 near the Sun), space stations allowed, and the
-surface as the parent planet. The Saturn Ring has no orbit of its own, as in GTO.
+Real bodies use published surface gravity and day and night temperatures. The fictional Viridia (GTO's Barnarda C)
+and Glacio keep GTO's and Ad Astra's values: GTO's planet records in GTOCore 3121e23 (LGPL-3.0,
+data/ad_astra/planets) and Ad Astra 1.15.21's (MIT data). Those give one temperature per planet, and Stellaris moves
+linearly between night and day, so that value is the midpoint, the average over a day, spread like an Earth-like world
+with an atmosphere. Oxygen follows GTO: only Viridia and Glacio have breathable air. GTO has no record for the Saturn
+Ring and Lumen (its Solar Surface) in a license Far Orbits can use, so their values are chosen for gameplay: the Saturn
+Ring takes Stellaris's orbit gravity and the ring particles' temperatures, and Lumen, where the Sun's real gravity
+(274 m/s^2) would be unplayable, gets three times Earth's. Orbits have no gravity, as in GTO, no oxygen, -270 degrees
+(400 around Lumen), space stations allowed, and the surface as the parent planet. The Saturn Ring has no orbit of its
+own, as in GTO.
 The sky configs follow the layout of Stellaris's own Sky Aesthetics configs (MIT).
 """
 import json
@@ -31,10 +32,10 @@ PLANETS = {
     "enceladus": ("Enceladus", "土卫二", 0.11, -198, -240, False, 9.54, (0.0, 0.0, 0.0), False),
     "titan": ("Titan", "土卫六", 1.35, -179, -179, False, 9.54, (1.0, 0.60, 0.20), True),
     "pluto": ("Pluto", "冥王星", 0.62, -223, -240, False, 39.5, (0.20, 0.20, 0.20), False),
-    "barnarda_c": ("Barnarda C", "巴纳德C", 8.722, 18, 2, True, 0.3, (0.47, 0.68, 0.94), True),
+    "viridia": ("Viridia", "翠微星", 8.722, 18, 2, True, 0.3, (0.47, 0.68, 0.94), True),
     "saturn_ring": ("Saturn Ring", "土星环", 0.5, -180, -200, False, 9.54, (0.0, 0.0, 0.0), False),
     # Distance 0: the Sun is underfoot, so no sun is drawn.
-    "solar_surface": ("Solar Surface", "太阳表面", 29.4, 5500, 5500, False, 0.0, (0.35, 0.12, 0.02), True),
+    "lumen": ("Lumen", "流明", 29.4, 5500, 5500, False, 0.0, (0.35, 0.12, 0.02), True),
     # Glacio circles Proxima Centauri, a dim red dwarf: its sun is drawn as large as the Sun from Earth.
     "glacio": ("Glacio", "霜原星", 3.721, -12, -28, True, 1.0, (0.75, 0.85, 1.0), True),
     "venus": ("Venus", "金星", 8.87, 464, 464, False, 0.72, (0.85, 0.62, 0.32), True),
@@ -52,9 +53,10 @@ SKY_OBJECTS = {
     "pluto": [("charon", 90.0)],
     "saturn_ring": [("saturn", 150.0)],
 }
-ORBIT_TEMPERATURE = {"solar_surface": 400}
+ORBIT_TEMPERATURE = {"lumen": 400}
 
-# id: (English name, Chinese name from GTOCore's GTOBlocks, kind). src/localization/ names the others.
+# id: (English name, Chinese name, kind). src/localization/ names the others. The Chinese names come from GTOCore's
+# GTOBlocks, except Viridia's.
 BLOCKS = {
     "ceres_stone": ("Ceres Stone", "谷神星岩石", "stone"),
     "ceres_grunt": ("Ceres Regolith", "谷神星表皮", "surface"),
@@ -67,10 +69,10 @@ BLOCKS = {
     "titan_grunt": ("Titan Regolith", "土卫六表皮", "surface"),
     "pluto_stone": ("Pluto Stone", "冥王星岩石", "stone"),
     "pluto_grunt": ("Pluto Regolith", "冥王星表皮", "surface"),
-    "barnarda_c_log": ("Barnarda C Log", "巴纳德C原木", "log"),
-    "barnarda_c_leaves": ("Barnarda C Leaves", "巴纳德C树叶", "leaves"),
-    "barnarda_c_sapling": (None, None, "sapling"),
-    "barnarda_c_planks": (None, None, "planks"),
+    "viridia_log": ("Viridia Log", "翠微木原木", "log"),
+    "viridia_leaves": ("Viridia Leaves", "翠微木树叶", "leaves"),
+    "viridia_sapling": (None, None, "sapling"),
+    "viridia_planks": (None, None, "planks"),
     "saturn_ring_stone": ("Saturn Ring Stone", "土星环岩石", "stone"),
     "saturn_ring_grunt": ("Saturn Ring Regolith", "土星环碎岩", "surface"),
     "sky_stone": (None, None, "stone"),
@@ -183,7 +185,7 @@ def leaf_drops(bid):
     return [
         {"rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [
             {"type": "minecraft:item", "name": f"{NS}:{bid}", "conditions": [intact]},
-            {"type": "minecraft:item", "name": f"{NS}:barnarda_c_sapling", "conditions": [
+            {"type": "minecraft:item", "name": f"{NS}:viridia_sapling", "conditions": [
                 {"condition": "minecraft:survives_explosion"}, fortune(0.05, 0.0625, 1 / 12, 0.1)]},
         ]}]},
         {"rolls": 1, "conditions": [{"condition": "minecraft:inverted", "term": intact},
@@ -199,12 +201,12 @@ def wood_resources():
     for registry in ("block", "item"):
         for tag, part in (("leaves", "leaves"), ("planks", "planks"), ("saplings", "sapling"),
                           ("logs_that_burn", "log")):
-            write(f"data/minecraft/tags/{registry}/{tag}.json", {"values": [f"{NS}:barnarda_c_{part}"]})
-    write(f"data/{NS}/recipe/barnarda_c_planks.json", {
+            write(f"data/minecraft/tags/{registry}/{tag}.json", {"values": [f"{NS}:viridia_{part}"]})
+    write(f"data/{NS}/recipe/viridia_planks.json", {
         "type": "minecraft:crafting_shapeless", "category": "building", "group": "planks",
-        "ingredients": [f"{NS}:barnarda_c_log"], "result": {"id": f"{NS}:barnarda_c_planks", "count": 4},
+        "ingredients": [f"{NS}:viridia_log"], "result": {"id": f"{NS}:viridia_planks", "count": 4},
     })
-    write(f"assets/{NS}/textures/block/barnarda_c_leaves.png.mcmeta",
+    write(f"assets/{NS}/textures/block/viridia_leaves.png.mcmeta",
           {"texture": {"mipmap_strategy": "dark_cutout"}})
 
 

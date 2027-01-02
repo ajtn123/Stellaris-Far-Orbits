@@ -1,0 +1,14 @@
+{
+  "translation_key": "planet.stellaris_far_orbits.lumen_orbit",
+  "dimension": "stellaris_far_orbits:lumen_orbit",
+  "gravity": 0.0,
+  "has_oxygen": false,
+  "parent_planet": "stellaris_far_orbits:lumen",
+  "allow_space_stations": true,
+  "temperature": {
+    "dayTimeTemperature": 400,
+    "nightTimeTemperature": 400
+  },
+  "planet_bar": "stellaris:textures/planet_bar/orbit_planet_bar.png",
+  "screen_order": 27.0
+}

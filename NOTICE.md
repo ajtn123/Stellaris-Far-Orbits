@@ -2,10 +2,10 @@
 
 Stellaris: Far Orbits' own work is by GTOCEuM and licensed under LGPL-3.0 (`LICENSE`, in JARs `LICENSES/LGPL-3.0.txt`), which adds permissions to [GPL-3.0](LICENSES/GPL-3.0.txt). It also contains files from other projects under other licenses that allow redistribution. Those files keep their licenses and are listed below, and their license texts are in `LICENSES/`. Each source file states its license. The source of a JAR is the commit it was built from in the [repository](https://github.com/ajtn123/Stellaris-Far-Orbits).
 
-## Barnarda C
+## Viridia
 
-The climate and surface generator in `scripts/barnarda_c.py`, `BarnardaTerrain.java` and the
-terrain checks in `BarnardaChecks.java` build on GTOCEuM Core's MIT-licensed work
+The climate and surface generator in `scripts/viridia.py`, `ViridiaTerrain.java` and the
+terrain checks in `ViridiaChecks.java` build on GTOCEuM Core's MIT-licensed work
 (copyright 2026 aoi). See [the MIT license](LICENSES/MIT-GTOCEuM.txt).
 Far Orbits reads Minecraft and Terralith biomes and tree definitions from the installed
 game at runtime. The distribution contains no copies of those definitions.
@@ -24,9 +24,9 @@ Licensed under the GNU Lesser General Public License 3.0. Source: <https://githu
 
 Adapted from it, with the changes listed in `scripts/port_gto_worlds.py` and in each Java file:
 
-- the dimensions, dimension types, biomes, noise settings and Barnarda C's tree feature under `data/stellaris_far_orbits/`, converted by `scripts/port_gto_worlds.py`;
-- the original set of planet blocks and their Chinese names (`FarOrbitsBlocks`). Barnarda C wood and foliage now use oak-like block behaviour. Far Orbits adds planks, saplings and their drops.
-- Barnarda C's gravity, temperature and oxygen, the other destinations' oxygen, and the orbits' gravity in the planet records, from GTOCore's `data/ad_astra/planets` (`scripts/generate_resources.py`).
+- the dimensions, dimension types, biomes, noise settings and Viridia's tree feature under `data/stellaris_far_orbits/`, converted by `scripts/port_gto_worlds.py`. GTOCore calls Viridia Barnarda C;
+- the original set of planet blocks and their Chinese names (`FarOrbitsBlocks`). Viridia's wood and foliage now use oak-like block behaviour. Far Orbits adds planks, saplings and their drops.
+- Viridia's gravity, temperature and oxygen, the other destinations' oxygen, and the orbits' gravity in the planet records, from GTOCore's `data/ad_astra/planets` (`scripts/generate_resources.py`).
 
 ## GregTech Odyssey's GTOCore-Main
 
@@ -36,7 +36,7 @@ Source: <https://github.com/GregTech-Odyssey/GTOCore-Main>, revision `c63ceb70`.
 
 Adapted from it, with the changes listed in `scripts/port_gto_worlds.py`:
 
-- the Saturn Ring, Solar Surface and Solar Surface orbit dimensions and dimension types, the `saturn_ring_biome`, `solar_surface_biome` and `solar_surface_tartarite_biome` biomes, the `saturn_ring` and `solar_surface` noise settings, and the `asteroids` and `solar_surface_biomes` noises, under `data/stellaris_far_orbits/`;
+- the Saturn Ring, Lumen and Lumen orbit dimensions and dimension types, the `saturn_ring_biome`, `lumen_biome` and `lumen_tartarite_biome` biomes, the `saturn_ring` and `lumen` noise settings, and the `asteroids` and `lumen_biomes` noises, under `data/stellaris_far_orbits/`. GTOCore-Main calls Lumen the Solar Surface, and its files start with `solar_surface`;
 - the Saturn Ring's blocks and their Chinese names (`FarOrbitsBlocks`, `scripts/generate_resources.py`).
 
 ## Ad Astra

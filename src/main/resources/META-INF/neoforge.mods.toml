@@ -11,7 +11,7 @@ displayURL = "https://github.com/ajtn123/Stellaris-Far-Orbits"
 authors = "ajtn123"
 credits = "Destinations adapted from GregTech Odyssey's GTOCore (LGPL-3.0). Block textures derived from Stellaris by st0x0ef (MIT)."
 description = '''
-Twelve destinations for Stellaris, with terrain, skies and orbits. Barnarda C uses Terralith and Lithostitched. GregTech Mineralogy optionally supplies ores and lunar cheese.
+Twelve destinations for Stellaris, with terrain, skies and orbits. Viridia uses Terralith and Lithostitched. GregTech Mineralogy optionally supplies ores and lunar cheese.
 '''
 
 [[dependencies.stellaris_far_orbits]]

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "stellaris_far_orbits:block/viridia_log",
+    "end": "stellaris_far_orbits:block/viridia_log_top"
+  }
+}

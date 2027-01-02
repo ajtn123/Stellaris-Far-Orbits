@@ -65,16 +65,16 @@ public final class FarOrbitsBlocks {
     public static final DeferredBlock<Block> VENUS_SANDSTONE = stone("venus_sandstone", MapColor.TERRACOTTA_ORANGE);
     public static final DeferredBlock<Block> MERCURY_STONE = stone("mercury_stone", MapColor.TERRACOTTA_PURPLE);
 
-    private static final TreeGrower BARNARDA_C_TREE = new TreeGrower(FarOrbits.id("barnarda_c").toString(),
+    private static final TreeGrower VIRIDIA_TREE = new TreeGrower(FarOrbits.id("viridia").toString(),
             Optional.empty(), Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE,
-                    FarOrbits.id("barnarda_c_biome_tree"))), Optional.empty());
-    public static final DeferredBlock<RotatedPillarBlock> BARNARDA_C_LOG = block("barnarda_c_log", BarnardaWood.Log::new,
+                    FarOrbits.id("viridia_biome_tree"))), Optional.empty());
+    public static final DeferredBlock<RotatedPillarBlock> VIRIDIA_LOG = block("viridia_log", ViridiaWood.Log::new,
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG));
-    public static final DeferredBlock<Block> BARNARDA_C_LEAVES = block("barnarda_c_leaves", BarnardaWood.Leaves::new,
+    public static final DeferredBlock<Block> VIRIDIA_LEAVES = block("viridia_leaves", ViridiaWood.Leaves::new,
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES));
-    public static final DeferredBlock<SaplingBlock> BARNARDA_C_SAPLING = block("barnarda_c_sapling",
-            p -> new SaplingBlock(BARNARDA_C_TREE, p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING));
-    public static final DeferredBlock<Block> BARNARDA_C_PLANKS = block("barnarda_c_planks", BarnardaWood.Planks::new,
+    public static final DeferredBlock<SaplingBlock> VIRIDIA_SAPLING = block("viridia_sapling",
+            p -> new SaplingBlock(VIRIDIA_TREE, p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING));
+    public static final DeferredBlock<Block> VIRIDIA_PLANKS = block("viridia_planks", ViridiaWood.Planks::new,
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(MapColor.GLOW_LICHEN));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("stellaris_far_orbits", () -> CreativeModeTab.builder()

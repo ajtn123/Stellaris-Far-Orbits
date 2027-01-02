@@ -203,8 +203,8 @@ body('charon', '3c2b3d 642e35 8c4736 ab6846 72616a 917e7e b19c90 d5c3b0 f5e1c3',
     '6666655445556665',
 ])
 
-// Barnarda C. Two forested continents and islands in a teal sea.
-body('barnarda_c', '122f57 125270 247c8b 69cabe f9d090 28593d 508c46 96bb58 d6e9d6 fdf9ef', 0x10253e, [
+// Viridia. Two forested continents and islands in a teal sea.
+body('viridia', '122f57 125270 247c8b 69cabe f9d090 28593d 508c46 96bb58 d6e9d6 fdf9ef', 0x10253e, [
     '3334343322888999',
     '3456443211228889',
     '4566643201011288',
@@ -284,7 +284,7 @@ body('mercury', '302b41 493e53 64536a 826774 927877 a48b7f bfa18c d3bfaa f9e6c7'
 ])
 
 // Solar granules, hot loops and paired sunspots. Keep a luminous edge all around.
-body('solar_surface', '902337 c93226 e95821 f27c20 f99d21 fdbb2c ffd354 ffe072 fff098 fff8c4', null, [
+body('lumen', '902337 c93226 e95821 f27c20 f99d21 fdbb2c ffd354 ffe072 fff098 fff8c4', null, [
     '3444344455433334',
     '4555545655455443',
     '3557754686556564',
@@ -403,8 +403,8 @@ function altitude(id, companion, sky, colours, rows) {
                 pixels[y + 1][x] = 0x6d4847
             }
         }
-    } else if (id !== 'solar_surface') {
-        const dwarf = id === 'barnarda_c' || id === 'glacio'
+    } else if (id !== 'lumen') {
+        const dwarf = id === 'viridia' || id === 'glacio'
         const radius = id === 'mercury' || id === 'venus' ? 2 : 1
         for (let y = -radius; y <= radius; y++) for (let x = -radius; x <= radius; x++) {
             const edge = Math.max(Math.abs(x), Math.abs(y)) === radius
@@ -557,8 +557,8 @@ altitude('pluto', 'charon', '13102b 364777 d99279', '2e2236 4d2f40 824743 b06b52
     '100011110001',
 ])
 
-// Barnarda C. Green forest silhouetted against the sunset.
-altitude('barnarda_c', null, '0b1d3b 4c83b0 f9c481', '1a2f28 2a4732 456635 658b39 9bc451 d8d678 1b727b 63d7c4', [
+// Viridia. Green forest silhouetted against the sunset.
+altitude('viridia', null, '0b1d3b 4c83b0 f9c481', '1a2f28 2a4732 456635 658b39 9bc451 d8d678 1b727b 63d7c4', [
     '..55........',
     '.5454.......',
     '443444.....4',
@@ -602,7 +602,7 @@ altitude('saturn_ring', 'saturn', '0d1127 1d2039 272440', '191932 373349 575064 
 ])
 
 // Prominences above the solar lava sea.
-altitude('solar_surface', null, '1e0c23 731730 ee551d', '3c1227 6a1827 98201f c83218 ff6224 ff9a23 ffd945 fff7ab', [
+altitude('lumen', null, '1e0c23 731730 ee551d', '3c1227 6a1827 98201f c83218 ff6224 ff9a23 ffd945 fff7ab', [
     '..44........',
     '.4554.......',
     '45..54....4.',

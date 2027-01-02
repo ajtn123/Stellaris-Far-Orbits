@@ -50,7 +50,7 @@ class DrawWood {
                             out.setRGB(x, y, (pixel & 0xff000000) | rgb);
                         }
                     }
-                    ImageIO.write(out, "png", Path.of(args[1], "barnarda_c_" + name + ".png").toFile());
+                    ImageIO.write(out, "png", Path.of(args[1], "viridia_" + name + ".png").toFile());
                 }
             }
         }

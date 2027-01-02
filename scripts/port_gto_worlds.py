@@ -10,7 +10,8 @@ Reads data/gtocore and writes data/stellaris_far_orbits under src/main/resources
   1.0.0): the destinations in MAIN_DIMENSIONS and the noises they use. Only these files carry that license.
 
 Conversions from Minecraft 1.20.1:
-- Namespaces: gtocore becomes stellaris_far_orbits. Orbits use Stellaris's space noise settings and biome in place of
+- Names: gtocore becomes stellaris_far_orbits, GTO's Barnarda C becomes Viridia and its Solar Surface becomes Lumen
+  (NAMES). This script uses GTO's names for what it reads. Orbits use Stellaris's space noise settings and biome in place of
   Ad Astra's orbit.
 - Noise settings move to their own files. The router's initial_density_without_jaggedness is replaced by
   preliminary_surface_level, built the way vanilla 26.1.2 builds it for the overworld (NoiseRouterData).
@@ -18,21 +19,21 @@ Conversions from Minecraft 1.20.1:
   environment attributes. Custom dimension effects are dropped: Sky Aesthetics configs draw the skies.
   Surfaces and orbits run on the overworld clock and its timelines.
 - Biomes: sky, fog and water fog colours and ambient particles become environment attributes. Carvers become a list.
-- Blocks and features that need other mods: Ad Astra's sky stone becomes Far Orbits' sky stone, and the Solar
-  Surface's Blazing Pyrotheum (a GTOCEuM Core fluid) becomes lava. The Saturn Ring's meteorites (Ars Meteorites
-  types) and the Solar Surface's tartarite blobs (a GregTech ore) are left out; GTOCEuM Core adds them.
+- Blocks and features that need other mods: Ad Astra's sky stone becomes Far Orbits' sky stone, and Lumen's Blazing
+  Pyrotheum (a GTOCEuM Core fluid) becomes lava. The Saturn Ring's meteorites (Ars Meteorites types) and Lumen's
+  tartarite blobs (a GregTech ore) are left out; GTOCEuM Core adds them.
 - Routers whose initial_density_without_jaggedness is a constant get a zero preliminary_surface_level, as vanilla's
   nether and end routers have.
 - Biome music and mood sounds become audio environment attributes.
 - Trees: dirt_provider and force_dirt give way to below_trunk_provider's default, which places dirt the same way.
-  Barnarda C keeps the original sapling tree. Its eight biomes come from the installed
-  Terralith and Minecraft resources at run time.
+  Viridia keeps the original sapling tree. Its eight biomes come from the installed Terralith and Minecraft
+  resources at run time.
 """
 import json
 import sys
 from pathlib import Path
 
-import barnarda_c
+import viridia
 
 NS = "stellaris_far_orbits"
 LGPL_SURFACES = ["ceres", "enceladus", "ganymede", "io", "pluto", "titan", "barnarda_c"]
@@ -40,6 +41,9 @@ LGPL_DIMENSIONS = LGPL_SURFACES + [p + "_orbit" for p in LGPL_SURFACES]
 MAIN_DIMENSIONS = ["saturn_ring", "solar_surface", "solar_surface_orbit"]
 MAIN_NOISES = ["asteroids", "solar_surface_biomes"]
 TREES = ["barnarda_c_biome_tree"]
+
+# GTO's names of the worlds that Far Orbits renames. Everything named after them starts with these.
+NAMES = {"barnarda_c": "viridia", "solar_surface": "lumen"}
 
 # Blocks from other mods, and what Far Orbits uses instead.
 BLOCKS = {
@@ -52,6 +56,14 @@ DROPPED_FEATURES = {"gtocore:meteorite", "gtocore:solar_surface_tartarite_blob"}
 OUT = Path(__file__).resolve().parent.parent / "src" / "main" / "resources" / "data" / NS
 
 
+def ours(name):
+    """Far Orbits' name for something that GTO names after a world."""
+    for theirs, new in NAMES.items():
+        if name.startswith(theirs):
+            return new + name[len(theirs):]
+    return name
+
+
 def rename(value):
     """Point gtocore references at stellaris_far_orbits, recursively."""
     if isinstance(value, dict):
@@ -61,7 +73,7 @@ def rename(value):
     if isinstance(value, str) and value in BLOCKS:
         return BLOCKS[value]
     if isinstance(value, str) and value.startswith("gtocore:"):
-        return NS + ":" + value[len("gtocore:"):]
+        return NS + ":" + ours(value[len("gtocore:"):])
     return value
 
 
@@ -132,11 +144,11 @@ def convert_dimension(name, source):
         }
     else:
         settings = convert_noise_settings(generator["settings"])
-        if name == "barnarda_c":
+        if name == "viridia":
             settings["ore_veins_enabled"] = False
             # Keep the bedrock rule. Replace the old single-biome grass check.
-            settings["surface_rule"]["sequence"][1] = barnarda_c.surface()
-            generator["biome_source"] = barnarda_c.climate()
+            settings["surface_rule"]["sequence"][1] = viridia.surface()
+            generator["biome_source"] = viridia.climate()
         else:
             generator["biome_source"] = rename(generator["biome_source"])
         write(f"worldgen/noise_settings/{name}.json", settings)
@@ -257,13 +269,13 @@ def port(data, dimensions):
 
     for name in dimensions:
         source = read(f"dimension/{name}.json")
-        write(f"dimension/{name}.json", convert_dimension(name, source))
-        write(f"dimension_type/{name}.json", convert_dimension_type(read(f"dimension_type/{name}.json")))
+        write(f"dimension/{ours(name)}.json", convert_dimension(ours(name), source))
+        write(f"dimension_type/{ours(name)}.json", convert_dimension_type(read(f"dimension_type/{name}.json")))
         if name != "barnarda_c" and not name.endswith("_orbit"):
             for biome in biomes_of(source):
                 path = biome.split(":", 1)[1]
                 biome_data = convert_biome(read(f"worldgen/biome/{path}.json"))
-                write(f"worldgen/biome/{path}.json", biome_data)
+                write(f"worldgen/biome/{ours(path)}.json", biome_data)
     return read
 
 
@@ -272,10 +284,11 @@ def main():
         sys.exit(__doc__)
     read = port(data_dir(sys.argv[1]), LGPL_DIMENSIONS)
     for tree in TREES:
-        write(f"worldgen/configured_feature/{tree}.json", convert_tree(read(f"worldgen/configured_feature/{tree}.json")))
+        write(f"worldgen/configured_feature/{ours(tree)}.json",
+              convert_tree(read(f"worldgen/configured_feature/{tree}.json")))
     read = port(data_dir(sys.argv[2]), MAIN_DIMENSIONS)
     for noise in MAIN_NOISES:
-        write(f"worldgen/noise/{noise}.json", read(f"worldgen/noise/{noise}.json"))
+        write(f"worldgen/noise/{ours(noise)}.json", read(f"worldgen/noise/{noise}.json"))
     print(f"Wrote {len(LGPL_DIMENSIONS) + len(MAIN_DIMENSIONS)} dimensions to {OUT}")
 
 

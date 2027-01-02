@@ -67,9 +67,9 @@ final class WorldChecks {
             planet("enceladus", FarOrbitsBlocks.ENCELADUS_STONE::get),
             planet("titan", FarOrbitsBlocks.TITAN_STONE::get),
             planet("pluto", FarOrbitsBlocks.PLUTO_STONE::get),
-            new Destination("barnarda_c", () -> Blocks.STONE, "barnarda_c/yosemite_lowlands", Shape.PLANET, false, true, true),
+            new Destination("viridia", () -> Blocks.STONE, "viridia/yosemite_lowlands", Shape.PLANET, false, true, true),
             new Destination("saturn_ring", FarOrbitsBlocks.SATURN_RING_STONE::get, "saturn_ring_biome", Shape.ASTEROIDS, false, false, false),
-            new Destination("solar_surface", () -> Blocks.LAVA, "solar_surface_biome", Shape.FLUID_SEA, true, true, false),
+            new Destination("lumen", () -> Blocks.LAVA, "lumen_biome", Shape.FLUID_SEA, true, true, false),
             new Destination("glacio", FarOrbitsBlocks.GLACIO_STONE::get, "glacio_snowy_barrens", Shape.PLANET, false, true, true),
             new Destination("venus", FarOrbitsBlocks.VENUS_STONE::get, "venus_wastelands", Shape.PLANET, true, true, false),
             new Destination("mercury", FarOrbitsBlocks.MERCURY_STONE::get, "mercury_deltas", Shape.PLANET, true, true, false));
@@ -95,7 +95,7 @@ final class WorldChecks {
         HolderLookup.RegistryLookup<DimensionType> types = access.lookupOrThrow(Registries.DIMENSION_TYPE);
         HolderLookup.RegistryLookup<NoiseGeneratorSettings> settings = access.lookupOrThrow(Registries.NOISE_SETTINGS);
         HolderLookup.RegistryLookup<Biome> biomes = access.lookupOrThrow(Registries.BIOME);
-        BarnardaChecks.check(server, failures);
+        ViridiaChecks.check(server, failures);
 
         for (Destination destination : DESTINATIONS) {
             String surface = destination.name();
